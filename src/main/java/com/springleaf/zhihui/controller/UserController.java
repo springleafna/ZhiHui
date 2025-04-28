@@ -18,6 +18,7 @@ public class UserController {
         return userService.register(user);
     }
 
+    // login
     @PostMapping("/login")
     public Result<User> login(@RequestParam String username, @RequestParam String password) {
         return userService.login(username, password);
