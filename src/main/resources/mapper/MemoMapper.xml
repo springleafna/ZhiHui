@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.springleaf.zhihui.mapper.MemoMapper">
+    <resultMap id="memoResultMap" type="com.springleaf.zhihui.domain.entity.Memo">
+        <result property="memoId" column="memo_id" jdbcType="INTEGER"/>
+        <result property="userId" column="user_id" jdbcType="INTEGER"/>
+        <result property="title" column="title" jdbcType="VARCHAR"/>
+        <result property="content" column="content" jdbcType="LONGVARCHAR"/>
+        <result property="color" column="color" jdbcType="VARCHAR"/>
+        <result property="pinned" column="pinned" jdbcType="TINYINT"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="deleted" column="deleted" jdbcType="TINYINT"/>
+        </resultMap>
+    <insert id="insertMemo" parameterType="com.springleaf.zhihui.domain.entity.Memo" useGeneratedKeys="true" keyProperty="memoId">
+        INSERT INTO tb_memo (user_id, title, content, color, pinned, create_time, update_time, deleted)
+        VALUES (#{userId}, #{title}, #{content}, #{color}, #{pinned}, #{createTime}, #{updateTime}, #{deleted})
+    </insert>
+
+    <delete id="deleteMemoById">
+        UPDATE tb_memo SET deleted = 1 WHERE memo_id = #{memoId}
+    </delete>
+
+    <update id="updateMemo">
+        UPDATE tb_memo SET user_id = #{userId}, title = #{title}, content = #{content}, color = #{color}, pinned = #{pinned}, update_time = #{updateTime}, deleted = #{deleted} WHERE memo_id = #{memoId}
+    </update>
+
+    <select id="selectMemoById" resultType="com.springleaf.zhihui.domain.entity.Memo">
+        SELECT * FROM tb_memo WHERE memo_id = #{memoId} AND deleted = 0
+    </select>
+
+    <select id="selectMemoByUserId" resultType="com.springleaf.zhihui.domain.entity.Memo">
+        SELECT * FROM tb_memo WHERE user_id = #{userId} AND deleted = 0
+    </select>
+
+    <select id="selectMemoByKeywords" resultType="com.springleaf.zhihui.domain.entity.Memo">
+            SELECT * FROM tb_memo WHERE title LIKE CONCAT('%', #{keywords}, '%') OR content LIKE CONCAT('%', #{keywords}, '%') AND deleted = 0
+    </select>
+
+</mapper>
