@@ -2,7 +2,9 @@ package com.springleaf.zhihui.service;
 
 import com.springleaf.zhihui.common.Result;
 import com.springleaf.zhihui.domain.dto.DailyTaskDTO;
+import com.springleaf.zhihui.domain.dto.DailyTaskUpdateDTO;
 import com.springleaf.zhihui.domain.entity.DailyTask;
+import com.springleaf.zhihui.domain.vo.DailyTaskListVO;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.Date;
@@ -17,7 +19,7 @@ public interface DailyTaskService {
     /**
      * 根据用户ID和日期显示今天的任务列表
      */
-    Result<List<DailyTask>> listDailyTaskByUserId(Integer userId, Date taskDate);
+    Result<DailyTaskListVO> listDailyTaskByUserId(Integer userId, Date taskDate);
 
     /**
      * 更新每日任务状态为已完成
@@ -32,5 +34,5 @@ public interface DailyTaskService {
     /**
      * 修改每日任务信息
      */
-    Result<Void> updateDailyTaskById(String title, Integer priority, Date startTime, Integer dailyTaskId);
+    Result<Void> updateDailyTaskById(DailyTaskUpdateDTO dailyTaskUpdateDTO);
 }

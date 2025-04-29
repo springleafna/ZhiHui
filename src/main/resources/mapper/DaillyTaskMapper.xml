@@ -17,15 +17,15 @@
         <result column="deleted" property="deleted" />
     </resultMap>
 
-    <insert id="saveDailyTask">
+    <insert id="saveDailyTask" useGeneratedKeys="true" keyProperty="dailyTaskId">
         INSERT INTO tb_daily_task (user_id, task_date, title
         <if test="description != null and description != ''">
             , description
         </if>
-        <if test="startTime != null and startTime != ''">
+        <if test="startTime != null">
             , start_time
         </if>
-        <if test="endTime != null and endTime != ''">
+        <if test="endTime != null">
             , end_time
         </if>
         <if test="priority != null">
@@ -36,10 +36,10 @@
         <if test="description != null and description != ''">
             , #{description}
         </if>
-        <if test="startTime != null and startTime != ''">
+        <if test="startTime != null">
             , #{startTime}
         </if>
-        <if test="endTime != null and endTime != ''">
+        <if test="endTime != null">
             , #{endTime}
         </if>
         <if test="priority != null">
@@ -71,11 +71,20 @@
     </update>
 
 
-    <select id="listDailyTaskByUserId" resultType="com.springleaf.zhihui.domain.entity.DailyTask" resultMap="dataMap">
+    <select id="listDailyTaskCompleted" resultType="com.springleaf.zhihui.domain.entity.DailyTask" resultMap="dataMap">
         SELECT * FROM tb_daily_task
         WHERE user_id = #{userId}
         AND task_date = #{taskDate}
+        AND completed = 1
         AND deleted = 0
+    </select>
+
+    <select id="listDailyTaskNotCompleted" resultType="com.springleaf.zhihui.domain.entity.DailyTask" resultMap="dataMap">
+        SELECT * FROM tb_daily_task
+        WHERE user_id = #{userId}
+          AND task_date = #{taskDate}
+          AND completed = 0
+          AND deleted = 0
     </select>
 
     <select id="getDailyTaskById" resultType="com.springleaf.zhihui.domain.entity.DailyTask">

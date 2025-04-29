@@ -2,15 +2,20 @@ package com.springleaf.zhihui.service.impl;
 
 import com.springleaf.zhihui.common.Result;
 import com.springleaf.zhihui.domain.dto.DailyTaskDTO;
+import com.springleaf.zhihui.domain.dto.DailyTaskUpdateDTO;
 import com.springleaf.zhihui.domain.entity.DailyTask;
+import com.springleaf.zhihui.domain.vo.DailyTaskListVO;
+import com.springleaf.zhihui.domain.vo.DailyTaskVO;
 import com.springleaf.zhihui.mapper.DailyTaskMapper;
 import com.springleaf.zhihui.service.DailyTaskService;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class DailyTaskServiceImpl implements DailyTaskService {
@@ -21,25 +26,53 @@ public class DailyTaskServiceImpl implements DailyTaskService {
     public Result<Void> saveDailyTask(DailyTaskDTO dailyTaskDTO) {
         DailyTask dailyTask = new DailyTask();
         BeanUtils.copyProperties(dailyTaskDTO, dailyTask);
-        dailyTaskMapper.saveDailyTask(dailyTask);
-        return Result.success();
+        int insert = dailyTaskMapper.saveDailyTask(dailyTask);
+        if (insert > 0) {
+            return Result.success();
+        }
+        return Result.error("新增每日任务失败！");
     }
 
     @Override
-    public Result<List<DailyTask>> listDailyTaskByUserId(Integer userId, Date taskDate) {
+    public Result<DailyTaskListVO> listDailyTaskByUserId(Integer userId, Date taskDate) {
         // 检查 userId 和 taskDate 是否都为空
         if (userId == null || taskDate == null) {
             return Result.error("用户Id和任务日期不能为空！");
         }
-        List<DailyTask> dailyTasks = dailyTaskMapper.listDailyTaskByUserId(userId, taskDate);
 
-        // 检查数据库操作是否返回了空的结果
-        if (dailyTasks == null) {
-            return Result.error("未找到相关任务！");
+        try {
+            // 获取用户某天完成的每日任务列表
+            List<DailyTask> dailyTaskCompleted = dailyTaskMapper.listDailyTaskCompleted(userId, taskDate);
+            // 获取用户某天未完成的每日任务列表
+            List<DailyTask> dailyTaskNotCompleted = dailyTaskMapper.listDailyTaskNotCompleted(userId, taskDate);
+
+            // 转换为VO对象
+            List<DailyTaskVO> dailyTaskCompletedVOList = dailyTaskCompleted.stream()
+                    .map(d -> {
+                        DailyTaskVO dailyTaskVO = new DailyTaskVO();
+                        BeanUtils.copyProperties(d, dailyTaskVO);
+                        return dailyTaskVO;
+                    })
+                    .collect(Collectors.toList());
+
+            List<DailyTaskVO> dailyTaskNotCompletedVOList = dailyTaskNotCompleted.stream()
+                    .map(d -> {
+                        DailyTaskVO dailyTaskVO = new DailyTaskVO();
+                        BeanUtils.copyProperties(d, dailyTaskVO);
+                        return dailyTaskVO;
+                    })
+                    .collect(Collectors.toList());
+
+            // 组装
+            DailyTaskListVO dailyTaskListVOList = new DailyTaskListVO(dailyTaskCompletedVOList, dailyTaskNotCompletedVOList);
+
+            return Result.success(dailyTaskListVOList);
+        } catch (Exception e) {
+            // 增加错误处理机制，记录异常并返回错误信息
+            return Result.error("查询每日任务失败: " + e.getMessage());
         }
-
-        return Result.success(dailyTasks);
     }
+
 
 
     @Override
@@ -58,18 +91,15 @@ public class DailyTaskServiceImpl implements DailyTaskService {
         }
         DailyTask dailyTask = dailyTaskMapper.getDailyTaskById(dailyTaskId);
         if (dailyTask == null) {
-            return Result.error("该每日任务不存在！");
+            return Result.error("该条任务不存在！");
         }
         dailyTaskMapper.deleteDailyTaskById(dailyTaskId);
         return Result.success();
     }
 
     @Override
-    public Result<Void> updateDailyTaskById(String title, Integer priority, Date startTime, Integer dailyTaskId) {
-        if (dailyTaskId == null) {
-            return Result.error("每日任务Id不能为空！");
-        }
-        dailyTaskMapper.updateDailyTaskById(title, priority, startTime, dailyTaskId);
+    public Result<Void> updateDailyTaskById(DailyTaskUpdateDTO dailyTaskUpdateDTO) {
+        // TODO
         return Result.success();
     }
 }
