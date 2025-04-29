@@ -1,9 +1,10 @@
 package com.springleaf.zhihui.mapper;
 
 import com.springleaf.zhihui.domain.entity.GroupTask;
-import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
 
 @Mapper
 public interface GroupTaskMapper {
@@ -16,4 +17,9 @@ public interface GroupTaskMapper {
     GroupTask selectGroupTaskByGroupId(@Param("groupId") Integer groupId);
 
     GroupTask selectGroupTaskByGroupName(@Param("groupName") String groupName);
+
+    /**
+     * 获取用户的所有任务组
+     */
+    List<GroupTask> listGroupTask(Integer userId);
 }

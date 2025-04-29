@@ -1,6 +1,7 @@
 package com.springleaf.zhihui.controller;
 
 import com.springleaf.zhihui.common.Result;
+import com.springleaf.zhihui.domain.dto.GroupTaskDTO;
 import com.springleaf.zhihui.domain.entity.GroupTask;
 import com.springleaf.zhihui.service.GroupTaskService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,8 +15,8 @@ public class GroupTaskController {
     private GroupTaskService groupTaskService;
 
     @PostMapping
-    public Result<Void> insertGroupTask(@RequestBody GroupTask groupTask) {
-        return groupTaskService.insertGroupTask(groupTask);
+    public Result<Void> insertGroupTask(@RequestBody GroupTaskDTO groupTaskDTO) {
+        return groupTaskService.insertGroupTask(groupTaskDTO);
     }
 
     @DeleteMapping("/{groupId}")

@@ -31,4 +31,8 @@
     <select id="selectGroupTaskByGroupName" resultType="com.springleaf.zhihui.domain.entity.GroupTask">
         SELECT * FROM tb_group_task WHERE group_name LIKE CONCAT('%', #{groupName}, '%') AND deleted = 0
     </select>
+
+    <select id="listGroupTask" resultType="com.springleaf.zhihui.domain.entity.GroupTask">
+        SELECT * FROM tb_group_task WHERE user_id = #{userId} AND deleted = 0
+    </select>
 </mapper>
