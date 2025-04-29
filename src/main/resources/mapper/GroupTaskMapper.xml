@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.springleaf.zhihui.mapper.GroupTaskMapper">
+    <resultMap id="groupTaskResultMap" type="com.springleaf.zhihui.domain.entity.GroupTask">
+        <id property="groupId" column="group_id" jdbcType="INTEGER"/>
+        <result property="groupName" column="group_name" jdbcType="VARCHAR"/>
+        <result property="userId" column="user_id" jdbcType="INTEGER"/>
+        <result property="sortOrder" column="sort_order" jdbcType="INTEGER"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="deleted" column="deleted" jdbcType="TINYINT"/>
+    </resultMap>
+
+    <insert id="insertGroupTask" parameterType="com.springleaf.zhihui.domain.entity.GroupTask" useGeneratedKeys="true" keyProperty="groupId">
+        INSERT INTO tb_group_task (group_name, user_id, sort_order, create_time, update_time, deleted)
+        VALUES (#{groupName}, #{userId}, #{sortOrder}, NOW(), NOW(), 0)
+    </insert>
+
+    <delete id="deleteGroupTaskByGroupId">
+        UPDATE tb_group_task SET deleted = 1 WHERE group_id = #{groupId}
+    </delete>
+
+    <update id="updateGroupTask">
+        UPDATE tb_group_task SET group_name = #{groupName}, update_time = NOW() WHERE group_id = #{groupId}
+    </update>
+
+    <select id="selectGroupTaskByGroupId" resultType="com.springleaf.zhihui.domain.entity.GroupTask">
+        SELECT * FROM tb_group_task WHERE group_id = #{groupId} AND deleted = 0
+    </select>
+
+    <select id="selectGroupTaskByGroupName" resultType="com.springleaf.zhihui.domain.entity.GroupTask">
+        SELECT * FROM tb_group_task WHERE group_name LIKE CONCAT('%', #{groupName}, '%') AND deleted = 0
+    </select>
+</mapper>

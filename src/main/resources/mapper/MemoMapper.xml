@@ -14,7 +14,7 @@
         </resultMap>
     <insert id="insertMemo" parameterType="com.springleaf.zhihui.domain.entity.Memo" useGeneratedKeys="true" keyProperty="memoId">
         INSERT INTO tb_memo (user_id, title, content, color, pinned, create_time, update_time, deleted)
-        VALUES (#{userId}, #{title}, #{content}, #{color}, #{pinned}, #{createTime}, #{updateTime}, #{deleted})
+        VALUES (#{userId}, #{title}, #{content}, #{color}, #{pinned}, NOW(), NOW(), 0)
     </insert>
 
     <delete id="deleteMemoById">
@@ -22,7 +22,7 @@
     </delete>
 
     <update id="updateMemo">
-        UPDATE tb_memo SET user_id = #{userId}, title = #{title}, content = #{content}, color = #{color}, pinned = #{pinned}, update_time = #{updateTime}, deleted = #{deleted} WHERE memo_id = #{memoId}
+        UPDATE tb_memo SET title = #{title}, content = #{content}, color = #{color}, pinned = #{pinned}, update_time = NOW() WHERE memo_id = #{memoId}
     </update>
 
     <select id="selectMemoById" resultType="com.springleaf.zhihui.domain.entity.Memo">
