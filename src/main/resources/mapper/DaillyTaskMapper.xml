@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.springleaf.zhihui.mapper.DailyTaskMapper">
+
+    <resultMap id="dataMap" type="com.springleaf.zhihui.domain.entity.DailyTask">
+        <id column="daily_task_id" property="dailyTaskId" />
+        <result column="user_id" property="userId" />
+        <result column="task_date" property="taskDate" />
+        <result column="title" property="title" />
+        <result column="description" property="description" />
+        <result column="start_time" property="startTime" />
+        <result column="end_time" property="endTime" />
+        <result column="completed" property="completed" />
+        <result column="priority" property="priority" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+        <result column="deleted" property="deleted" />
+    </resultMap>
+
+    <insert id="saveDailyTask">
+        INSERT INTO tb_daily_task (user_id, task_date, title
+        <if test="description != null and description != ''">
+            , description
+        </if>
+        <if test="startTime != null and startTime != ''">
+            , start_time
+        </if>
+        <if test="endTime != null and endTime != ''">
+            , end_time
+        </if>
+        <if test="priority != null">
+            , priority
+        </if>
+        )
+        VALUES (#{userId}, #{taskDate}, #{title}
+        <if test="description != null and description != ''">
+            , #{description}
+        </if>
+        <if test="startTime != null and startTime != ''">
+            , #{startTime}
+        </if>
+        <if test="endTime != null and endTime != ''">
+            , #{endTime}
+        </if>
+        <if test="priority != null">
+            , #{priority}
+        </if>
+        )
+    </insert>
+
+
+
+
+    <update id="updateDailyTaskCompleted">
+        UPDATE tb_daily_task SET completed = 1 WHERE daily_task_id = #{dailyTaskId} AND deleted = 0
+    </update>
+
+    <delete id="deleteDailyTaskById">
+        DELETE FROM tb_daily_task WHERE daily_task_id = #{dailyTaskId} AND deleted = 0
+    </delete>
+
+    <update id="updateDailyTaskById">
+        UPDATE tb_daily_task
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="priority != null">priority = #{priority},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+        </set>
+        WHERE daily_task_id = #{dailyTaskId}
+        AND deleted = 0
+    </update>
+
+
+    <select id="listDailyTaskByUserId" resultType="com.springleaf.zhihui.domain.entity.DailyTask" resultMap="dataMap">
+        SELECT * FROM tb_daily_task
+        WHERE user_id = #{userId}
+        AND task_date = #{taskDate}
+        AND deleted = 0
+    </select>
+
+    <select id="getDailyTaskById" resultType="com.springleaf.zhihui.domain.entity.DailyTask">
+        SELECT * FROM tb_daily_task
+        WHERE daily_task_id = #{dailyTaskId}
+        AND deleted = 0
+    </select>
+
+</mapper>
