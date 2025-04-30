@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.springleaf.zhihui.mapper.QuadrantTaskMapper">
+    <resultMap id="BaseResultMap" type="com.springleaf.zhihui.domain.entity.QuadrantTask">
+        <id column="quadrant_task_id" property="quadrantTaskId" jdbcType="INTEGER"/>
+        <result column="user_id" property="userId" jdbcType="INTEGER"/>
+        <result column="title" property="title" jdbcType="VARCHAR"/>
+        <result column="description" property="description" jdbcType="VARCHAR"/>
+        <result column="quadrant_type" property="quadrantType" jdbcType="TINYINT"/>
+        <result column="due_date" property="dueDate" jdbcType="DATE"/>
+        <result column="completed" property="completed" jdbcType="TINYINT"/>
+        <result column="priority" property="priority" jdbcType="TINYINT"/>
+        <result column="sort_order" property="sortOrder" jdbcType="INTEGER"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="deleted" property="deleted" jdbcType="TINYINT"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        quadrant_task_id, user_id, title, description, quadrant_type, due_date,
+        completed, priority, sort_order, create_time, update_time, deleted
+    </sql>
+
+    <insert id="insert" parameterType="com.springleaf.zhihui.domain.entity.QuadrantTask" useGeneratedKeys="true" keyProperty="quadrantTaskId">
+        INSERT INTO tb_quadrant_task (
+            user_id, title, description, quadrant_type, due_date,
+            completed, priority, sort_order, create_time, update_time, deleted
+        )
+        VALUES (
+                   #{userId}, #{title}, #{description}, #{quadrantType}, #{dueDate},
+                   #{completed}, #{priority}, #{sortOrder}, #{createTime}, #{updateTime}, #{deleted}
+               )
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM tb_quadrant_task
+        WHERE quadrant_task_id = #{taskId} AND deleted = 0
+    </select>
+
+    <update id="update" parameterType="com.springleaf.zhihui.domain.entity.QuadrantTask">
+        UPDATE tb_quadrant_task
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="quadrantType != null">quadrant_type = #{quadrantType},</if>
+            <if test="dueDate != null">due_date = #{dueDate},</if>
+            <if test="completed != null">completed = #{completed},</if>
+            <if test="priority != null">priority = #{priority},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="deleted != null">deleted = #{deleted},</if>
+        </set>
+        WHERE quadrant_task_id = #{quadrantTaskId}
+    </update>
+
+    <update id="deleteById">
+        UPDATE tb_quadrant_task
+        SET deleted = 1
+        WHERE quadrant_task_id = #{taskId}
+    </update>
+</xml>
