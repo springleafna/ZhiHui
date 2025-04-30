@@ -3,14 +3,12 @@ package com.springleaf.zhihui.controller;
 import com.springleaf.zhihui.common.Result;
 import com.springleaf.zhihui.domain.dto.DailyTaskDTO;
 import com.springleaf.zhihui.domain.dto.DailyTaskUpdateDTO;
-import com.springleaf.zhihui.domain.entity.DailyTask;
 import com.springleaf.zhihui.domain.vo.DailyTaskListVO;
 import com.springleaf.zhihui.service.DailyTaskService;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Date;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/dailyTask")
@@ -51,6 +49,9 @@ public class DailyTaskController {
         return dailyTaskService.deleteDailyTaskById(dailyTaskId);
     }
 
+    /**
+     *  更新每日任务信息
+     */
     @PutMapping("/update")
     public Result<Void> updateDailyTaskById(@RequestBody DailyTaskUpdateDTO dailyTaskUpdateDTO) {
         return dailyTaskService.updateDailyTaskById(dailyTaskUpdateDTO);

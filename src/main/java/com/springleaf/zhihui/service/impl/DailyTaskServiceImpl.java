@@ -99,7 +99,26 @@ public class DailyTaskServiceImpl implements DailyTaskService {
 
     @Override
     public Result<Void> updateDailyTaskById(DailyTaskUpdateDTO dailyTaskUpdateDTO) {
-        // TODO
-        return Result.success();
+        // 检查 dailyTaskId 是否为空
+        Integer dailyTaskId = dailyTaskUpdateDTO.getDailyTaskId();
+        if (dailyTaskId == null) {
+            return Result.error("每日任务Id不能为空！");
+        }
+
+        try {
+            // 获取每日任务实体
+            DailyTask dailyTask = dailyTaskMapper.getDailyTaskById(dailyTaskId);
+            if (dailyTask == null) {
+                return Result.error("每日任务不存在！");
+            }
+
+            // 直接将DTO的属性复制到原实体上，减少创建新的DailyTask对象
+            BeanUtils.copyProperties(dailyTaskUpdateDTO, dailyTask);
+            dailyTaskMapper.updateDailyTaskById(dailyTask);
+            return Result.success();
+        } catch (Exception e) {
+            return Result.error("更新每日任务失败: " + e.getMessage());
+        }
     }
+
 }

@@ -21,7 +21,7 @@ public interface DailyTaskMapper {
     List<DailyTask> listDailyTaskNotCompleted(@Param("userId") Integer userId, @Param("taskDate") Date taskDate);
 
     /**
-     * 新增每日任务
+            * 新增每日任务
      * @param dailyTask 每日任务实体
      */
     int saveDailyTask(DailyTask dailyTask);
@@ -39,7 +39,7 @@ public interface DailyTaskMapper {
     /**
      * 修改每日任务信息
      */
-    void updateDailyTaskById(@Param("title") String title, @Param("priority") Integer priority, @Param("startTime") Date startTime, @Param("dailyTaskId") Integer dailyTaskId);
+    void updateDailyTaskById(DailyTask dailyTask);
 
     /**
      * 根据每日任务id查询每日任务

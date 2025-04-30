@@ -64,7 +64,9 @@
         <set>
             <if test="title != null">title = #{title},</if>
             <if test="priority != null">priority = #{priority},</if>
+            <if test="description != null">description = #{description},</if>
             <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">emd_time = #{endTime},</if>
         </set>
         WHERE daily_task_id = #{dailyTaskId}
         AND deleted = 0
