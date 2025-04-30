@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * 返回给前端的任务组VO对象
+ * 返回给前端的任务组VO对实体类
  */
 @Data
 @AllArgsConstructor
