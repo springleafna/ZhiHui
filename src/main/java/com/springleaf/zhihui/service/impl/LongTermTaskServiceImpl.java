@@ -87,12 +87,11 @@ public class LongTermTaskServiceImpl implements LongTermTaskService {
 
     @Override
     public Result<Integer> countLongTermTaskByUser(Integer categoryId) {
-        // TODO
         if (categoryId == null) {
             return Result.error("所属任务类Id不能为空！");
         }
-
-        return null;
+        int count = longTermTaskMapper.countLongTermTaskByUser(categoryId);
+        return Result.success(count);
     }
 
     @Override
