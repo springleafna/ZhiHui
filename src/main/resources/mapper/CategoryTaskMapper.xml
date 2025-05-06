@@ -28,4 +28,8 @@
         SELECT * FROM tb_category_task WHERE category_id = #{categoryId} AND deleted = 0
     </select>
 
+    <select id="selectListCategoryTaskByGroupId" resultType="com.springleaf.zhihui.domain.entity.CategoryTask">
+        SELECT * FROM tb_category_task WHERE group_id = #{groupId} AND deleted = 0
+    </select>
+
 </mapper>

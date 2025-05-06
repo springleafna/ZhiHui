@@ -13,7 +13,7 @@ public class GroupTaskController {
     @Autowired
     private GroupTaskService groupTaskService;
 
-    @PostMapping
+    @PostMapping("/insertGroupTask")
     public Result<Void> insertGroupTask(@RequestBody GroupTask groupTask) {
         return groupTaskService.insertGroupTask(groupTask);
     }

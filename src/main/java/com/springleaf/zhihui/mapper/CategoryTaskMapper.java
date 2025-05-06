@@ -4,6 +4,8 @@ import com.springleaf.zhihui.domain.entity.CategoryTask;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
+import java.util.List;
+
 @Mapper
 public interface CategoryTaskMapper {
 
@@ -19,6 +21,6 @@ public interface CategoryTaskMapper {
     //查询任务类,通过categoryId
     CategoryTask selectCategoryTaskByCategoryId(@Param("categoryId") Integer categoryId);
 
-    //查询任务类,通过categoryName
-    CategoryTask selectCategoryTaskByCategoryName(@Param("categoryName") String categoryName);
+    //查询任务类列表，通过groupId
+    List<CategoryTask> selectListCategoryTaskByGroupId(@Param("groupId") Integer groupId);
 }

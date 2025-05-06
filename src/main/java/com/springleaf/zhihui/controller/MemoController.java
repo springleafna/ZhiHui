@@ -12,7 +12,7 @@ public class MemoController {
     @Autowired
     private MemoService memoService;
 
-    @PostMapping
+    @PostMapping("/insertMemo")
     public Result<Void> insertMemo(@RequestBody Memo memo) {
         return memoService.insertMemo(memo);
     }
