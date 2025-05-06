@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.springleaf.zhihui.mapper.DailyTaskMapper">
 
-    <resultMap id="dataMap" type="com.springleaf.zhihui.domain.entity.DailyTask">
+    <resultMap id="dataMap" type="com.springleaf.zhihui.model.entity.DailyTask">
         <id column="daily_task_id" property="dailyTaskId" />
         <result column="user_id" property="userId" />
         <result column="task_date" property="taskDate" />
@@ -73,7 +73,7 @@
     </update>
 
 
-    <select id="listDailyTaskCompleted" resultType="com.springleaf.zhihui.domain.entity.DailyTask" resultMap="dataMap">
+    <select id="listDailyTaskCompleted" resultType="com.springleaf.zhihui.model.entity.DailyTask" resultMap="dataMap">
         SELECT * FROM tb_daily_task
         WHERE user_id = #{userId}
         AND task_date = #{taskDate}
@@ -81,7 +81,7 @@
         AND deleted = 0
     </select>
 
-    <select id="listDailyTaskNotCompleted" resultType="com.springleaf.zhihui.domain.entity.DailyTask" resultMap="dataMap">
+    <select id="listDailyTaskNotCompleted" resultType="com.springleaf.zhihui.model.entity.DailyTask" resultMap="dataMap">
         SELECT * FROM tb_daily_task
         WHERE user_id = #{userId}
           AND task_date = #{taskDate}
@@ -89,7 +89,7 @@
           AND deleted = 0
     </select>
 
-    <select id="getDailyTaskById" resultType="com.springleaf.zhihui.domain.entity.DailyTask">
+    <select id="getDailyTaskById" resultType="com.springleaf.zhihui.model.entity.DailyTask">
         SELECT * FROM tb_daily_task
         WHERE daily_task_id = #{dailyTaskId}
         AND deleted = 0

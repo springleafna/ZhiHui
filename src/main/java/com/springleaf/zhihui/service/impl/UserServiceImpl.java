@@ -1,7 +1,7 @@
 package com.springleaf.zhihui.service.impl;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.domain.entity.User;
+import com.springleaf.zhihui.model.entity.User;
 import com.springleaf.zhihui.mapper.UserMapper;
 import com.springleaf.zhihui.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;

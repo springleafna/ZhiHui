@@ -1,9 +1,9 @@
 package com.springleaf.zhihui.service.impl;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.domain.dto.GroupTaskDTO;
-import com.springleaf.zhihui.domain.entity.GroupTask;
-import com.springleaf.zhihui.domain.vo.GroupTaskVO;
+import com.springleaf.zhihui.model.dto.GroupTaskDTO;
+import com.springleaf.zhihui.model.entity.GroupTask;
+import com.springleaf.zhihui.model.vo.GroupTaskVO;
 import com.springleaf.zhihui.mapper.GroupTaskMapper;
 import com.springleaf.zhihui.service.GroupTaskService;
 import org.springframework.beans.BeanUtils;

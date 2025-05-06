@@ -1,6 +1,6 @@
 package com.springleaf.zhihui.mapper;
 
-import com.springleaf.zhihui.domain.entity.QuadrantTask;
+import com.springleaf.zhihui.model.entity.QuadrantTask;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 

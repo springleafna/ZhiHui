@@ -1,6 +1,6 @@
 package com.springleaf.zhihui.mapper;
 
-import com.springleaf.zhihui.domain.entity.User;
+import com.springleaf.zhihui.model.entity.User;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 

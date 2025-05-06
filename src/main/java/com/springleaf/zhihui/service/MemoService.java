@@ -1,7 +1,7 @@
 package com.springleaf.zhihui.service;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.domain.entity.Memo;
+import com.springleaf.zhihui.model.entity.Memo;
 
 public interface MemoService {
     Result<Void> insertMemo(Memo memo);

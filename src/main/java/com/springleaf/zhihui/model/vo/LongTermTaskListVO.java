@@ -1,4 +1,4 @@
-package com.springleaf.zhihui.domain.vo;
+package com.springleaf.zhihui.model.vo;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

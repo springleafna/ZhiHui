@@ -1,7 +1,7 @@
 package com.springleaf.zhihui.service.impl;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.domain.entity.QuadrantTask;
+import com.springleaf.zhihui.model.entity.QuadrantTask;
 import com.springleaf.zhihui.mapper.QuadrantTaskMapper;
 import com.springleaf.zhihui.service.QuadrantTaskService;
 import org.springframework.beans.factory.annotation.Autowired;

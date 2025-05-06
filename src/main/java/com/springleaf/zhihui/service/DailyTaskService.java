@@ -1,14 +1,11 @@
 package com.springleaf.zhihui.service;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.domain.dto.DailyTaskDTO;
-import com.springleaf.zhihui.domain.dto.DailyTaskUpdateDTO;
-import com.springleaf.zhihui.domain.entity.DailyTask;
-import com.springleaf.zhihui.domain.vo.DailyTaskListVO;
-import org.apache.ibatis.annotations.Param;
+import com.springleaf.zhihui.model.dto.DailyTaskDTO;
+import com.springleaf.zhihui.model.dto.DailyTaskUpdateDTO;
+import com.springleaf.zhihui.model.vo.DailyTaskListVO;
 
 import java.util.Date;
-import java.util.List;
 
 public interface DailyTaskService {
     /**

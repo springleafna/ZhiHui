@@ -1,4 +1,4 @@
-package com.springleaf.zhihui.domain.entity;
+package com.springleaf.zhihui.model.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

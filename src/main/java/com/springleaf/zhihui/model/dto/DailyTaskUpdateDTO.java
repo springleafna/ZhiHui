@@ -1,4 +1,4 @@
-package com.springleaf.zhihui.domain.dto;
+package com.springleaf.zhihui.model.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

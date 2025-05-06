@@ -1,33 +1,36 @@
-package com.springleaf.zhihui.domain.entity;
+package com.springleaf.zhihui.model.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.sql.Time;
 import java.util.Date;
 
 /**
- * 长期任务实体类
+ * 每日任务实体类
  */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class LongTermTask {
-    private Integer longTermTaskId; // 任务ID
+public class DailyTask {
+    private Integer dailyTaskId; // 每日任务ID
 
-    private Integer categoryId; // 所属任务类ID
+    private Integer userId; // 所属用户ID
 
-    private String taskName; // 任务名称
+    private Date taskDate; // 任务日期
+
+    private String title; // 任务标题
 
     private String description; // 任务描述
 
-    private Date dueDate; // 截止时间
+    private Time startTime; // 开始时间
 
-    private Integer priority; // 优先级(0:低 1:中 2:高)
+    private Time endTime; // 结束时间
 
     private Integer completed; // 完成状态(0:未完成 1:已完成)
 
-    private Integer sortOrder; // 排序序号
+    private Integer priority; // 优先级(0:低 1:中 2:高)
 
     private Date createTime; // 创建时间
 

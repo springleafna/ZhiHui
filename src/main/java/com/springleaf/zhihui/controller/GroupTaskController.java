@@ -1,8 +1,8 @@
 package com.springleaf.zhihui.controller;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.domain.dto.GroupTaskDTO;
-import com.springleaf.zhihui.domain.entity.GroupTask;
+import com.springleaf.zhihui.model.dto.GroupTaskDTO;
+import com.springleaf.zhihui.model.entity.GroupTask;
 import com.springleaf.zhihui.service.GroupTaskService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;

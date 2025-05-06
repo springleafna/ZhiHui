@@ -1,6 +1,6 @@
 package com.springleaf.zhihui.mapper;
 
-import com.springleaf.zhihui.domain.entity.LongTermTask;
+import com.springleaf.zhihui.model.entity.LongTermTask;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;

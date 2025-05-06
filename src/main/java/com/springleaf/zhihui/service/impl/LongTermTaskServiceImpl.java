@@ -1,11 +1,11 @@
 package com.springleaf.zhihui.service.impl;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.domain.dto.LongTermTaskDTO;
-import com.springleaf.zhihui.domain.dto.LongTermTaskUpdateDTO;
-import com.springleaf.zhihui.domain.entity.LongTermTask;
-import com.springleaf.zhihui.domain.vo.LongTermTaskListVO;
-import com.springleaf.zhihui.domain.vo.LongTermTaskVO;
+import com.springleaf.zhihui.model.dto.LongTermTaskDTO;
+import com.springleaf.zhihui.model.dto.LongTermTaskUpdateDTO;
+import com.springleaf.zhihui.model.entity.LongTermTask;
+import com.springleaf.zhihui.model.vo.LongTermTaskListVO;
+import com.springleaf.zhihui.model.vo.LongTermTaskVO;
 import com.springleaf.zhihui.enums.TaskStatus;
 import com.springleaf.zhihui.mapper.LongTermTaskMapper;
 import com.springleaf.zhihui.service.LongTermTaskService;

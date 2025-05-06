@@ -1,9 +1,9 @@
 package com.springleaf.zhihui.service;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.domain.dto.LongTermTaskDTO;
-import com.springleaf.zhihui.domain.dto.LongTermTaskUpdateDTO;
-import com.springleaf.zhihui.domain.vo.LongTermTaskListVO;
+import com.springleaf.zhihui.model.dto.LongTermTaskDTO;
+import com.springleaf.zhihui.model.dto.LongTermTaskUpdateDTO;
+import com.springleaf.zhihui.model.vo.LongTermTaskListVO;
 
 public interface LongTermTaskService {
     /**

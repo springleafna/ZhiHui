@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.springleaf.zhihui.mapper.QuadrantTaskMapper">
-    <resultMap id="BaseResultMap" type="com.springleaf.zhihui.domain.entity.QuadrantTask">
+    <resultMap id="BaseResultMap" type="com.springleaf.zhihui.model.entity.QuadrantTask">
         <id column="quadrant_task_id" property="quadrantTaskId" jdbcType="INTEGER"/>
         <result column="user_id" property="userId" jdbcType="INTEGER"/>
         <result column="title" property="title" jdbcType="VARCHAR"/>
@@ -21,7 +21,7 @@
         completed, priority, sort_order, create_time, update_time, deleted
     </sql>
 
-    <insert id="insert" parameterType="com.springleaf.zhihui.domain.entity.QuadrantTask" useGeneratedKeys="true" keyProperty="quadrantTaskId">
+    <insert id="insert" parameterType="com.springleaf.zhihui.model.entity.QuadrantTask" useGeneratedKeys="true" keyProperty="quadrantTaskId">
         INSERT INTO tb_quadrant_task (
             user_id, title, description, quadrant_type, due_date,
             completed, priority, sort_order, create_time, update_time, deleted
@@ -38,7 +38,7 @@
         WHERE quadrant_task_id = #{taskId} AND deleted = 0
     </select>
 
-    <update id="update" parameterType="com.springleaf.zhihui.domain.entity.QuadrantTask">
+    <update id="update" parameterType="com.springleaf.zhihui.model.entity.QuadrantTask">
         UPDATE tb_quadrant_task
         <set>
             <if test="title != null">title = #{title},</if>

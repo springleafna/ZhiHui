@@ -1,4 +1,4 @@
-package com.springleaf.zhihui.domain.entity;
+package com.springleaf.zhihui.model.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -7,17 +7,17 @@ import lombok.NoArgsConstructor;
 import java.util.Date;
 
 /**
- * 任务分类实体类
+ * 任务分组实体类
  */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class CategoryTask {
-    private Integer categoryId; // 任务类ID
+public class GroupTask {
+    private Integer groupId; // 任务组ID
 
-    private Integer groupId; // 所属任务组ID
+    private String groupName; // 组名称
 
-    private String categoryName; // 分类名称
+    private Integer userId; // 所属用户ID
 
     private Integer sortOrder = 0; // 排序序号
 

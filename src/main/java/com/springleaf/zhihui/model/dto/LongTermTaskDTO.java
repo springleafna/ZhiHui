@@ -1,4 +1,4 @@
-package com.springleaf.zhihui.domain.dto;
+package com.springleaf.zhihui.model.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -9,9 +9,9 @@ import java.util.Date;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class LongTermTaskUpdateDTO {
+public class LongTermTaskDTO {
 
-    private Integer longTermTaskId; // 长期任务Id
+    private Integer categoryId; // 所属任务类ID
 
     private String taskName; // 任务名称
 
@@ -20,7 +20,5 @@ public class LongTermTaskUpdateDTO {
     private Date dueDate; // 截止时间
 
     private Integer priority; // 优先级(0:低 1:中 2:高)
-
-    private Integer sortOrder; // 排序序号
 
 }

@@ -1,4 +1,4 @@
-package com.springleaf.zhihui.common;
+package com.springleaf.zhihui.utils;
 
 /**
  * @autor:CWJ

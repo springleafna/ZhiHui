@@ -1,9 +1,9 @@
 package com.springleaf.zhihui.controller;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.domain.dto.LongTermTaskDTO;
-import com.springleaf.zhihui.domain.dto.LongTermTaskUpdateDTO;
-import com.springleaf.zhihui.domain.vo.LongTermTaskListVO;
+import com.springleaf.zhihui.model.dto.LongTermTaskDTO;
+import com.springleaf.zhihui.model.dto.LongTermTaskUpdateDTO;
+import com.springleaf.zhihui.model.vo.LongTermTaskListVO;
 import com.springleaf.zhihui.service.LongTermTaskService;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.*;
