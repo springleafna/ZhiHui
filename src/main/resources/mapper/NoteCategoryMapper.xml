@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.springleaf.zhihui.mapper.NoteCategoryMapper">
+    <resultMap id="BaseResultMap" type="com.springleaf.zhihui.model.entity.NoteCategory">
+        <id column="note_category_id" property="noteCategoryId" jdbcType="BIGINT"/>
+        <result column="user_id" property="userId" jdbcType="BIGINT"/>
+        <result column="category_name" property="categoryName" jdbcType="VARCHAR"/>
+        <result column="default_flag" property="defaultFlag" jdbcType="TINYINT"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="deleted" property="deleted" jdbcType="TINYINT"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        note_category_id, user_id, category_name, default_flag, create_time, update_time, deleted
+    </sql>
+
+    <insert id="insert" parameterType="com.springleaf.zhihui.model.entity.NoteCategory" useGeneratedKeys="true" keyProperty="noteCategoryId">
+        INSERT INTO tb_note_category (
+            user_id, category_name, default_flag, create_time, update_time, deleted
+        )
+        VALUES (
+                   #{userId}, #{categoryName}, #{defaultFlag}, #{createTime}, #{updateTime}, #{deleted}
+               )
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM tb_note_category
+        WHERE note_category_id = #{categoryId} AND deleted = 0
+    </select>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM tb_note_category
+        WHERE user_id = #{userId} AND deleted = 0
+    </select>
+
+    <select id="selectByUserAndName" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM tb_note_category
+        WHERE user_id = #{userId} AND category_name = #{categoryName} AND deleted = 0
+    </select>
+
+    <update id="update" parameterType="com.springleaf.zhihui.model.entity.NoteCategory">
+        UPDATE tb_note_category
+        <set>
+            <if test="categoryName != null">category_name = #{categoryName},</if>
+            <if test="defaultFlag != null">default_flag = #{defaultFlag},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="deleted != null">deleted = #{deleted},</if>
+        </set>
+        WHERE note_category_id = #{noteCategoryId}
+    </update>
+
+    <update id="deleteById">
+        UPDATE tb_note_category
+        SET deleted = 1
+        WHERE note_category_id = #{categoryId}
+    </update>
+</mapper>
