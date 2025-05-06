@@ -113,3 +113,34 @@ CREATE TABLE tb_memo (
      INDEX idx_user (user_id),
      INDEX idx_pinned (pinned)
 ) ENGINE=InnoDB CHARSET=utf8mb4 COMMENT='便签表';
+
+-- 个人笔记表
+CREATE TABLE tb_note (
+    note_id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '笔记ID',
+    user_id BIGINT NOT NULL COMMENT '所属用户ID',
+    note_category_id BIGINT COMMENT '所属分类ID',
+    title VARCHAR(100) NOT NULL COMMENT '笔记标题',
+    content LONGTEXT COMMENT '笔记内容(Markdown格式)',
+    status TINYINT DEFAULT 1 COMMENT '状态(0:草稿 1:已发布 2:私密)',
+    top_flag TINYINT DEFAULT 0 COMMENT '是否置顶(0:否 1:是)',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted TINYINT DEFAULT 0 COMMENT '删除标记(0:正常 1:删除)',
+    INDEX idx_user_id (user_id),
+    INDEX idx_category_id (note_category_id),
+    INDEX idx_user_status (user_id, status),
+    INDEX idx_create_time (create_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='个人笔记表';
+
+-- 笔记分类表
+CREATE TABLE tb_note_category (
+    note_category_id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '分类ID',
+    user_id BIGINT NOT NULL COMMENT '所属用户ID',
+    category_name VARCHAR(50) NOT NULL COMMENT '分类名称',
+    default_flag TINYINT DEFAULT 0 COMMENT '是否默认分类(0:否 1:是)',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted TINYINT DEFAULT 0 COMMENT '删除标记(0:正常 1:删除)',
+    INDEX idx_user_id (user_id),
+    UNIQUE KEY uk_user_category_name (user_id, category_name) COMMENT '同一用户下分类名称唯一'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='个人笔记分类表';
