@@ -59,4 +59,4 @@
         SET deleted = 1
         WHERE quadrant_task_id = #{taskId}
     </update>
-</xml>
+</mapper>

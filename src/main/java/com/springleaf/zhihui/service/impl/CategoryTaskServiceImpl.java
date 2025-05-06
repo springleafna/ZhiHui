@@ -1,7 +1,7 @@
 package com.springleaf.zhihui.service.impl;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.domain.entity.CategoryTask;
+import com.springleaf.zhihui.model.entity.CategoryTask;
 import com.springleaf.zhihui.mapper.CategoryTaskMapper;
 import com.springleaf.zhihui.service.CategoryTaskService;
 import org.springframework.beans.factory.annotation.Autowired;
