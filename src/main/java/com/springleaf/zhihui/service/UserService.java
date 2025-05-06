@@ -1,7 +1,7 @@
 package com.springleaf.zhihui.service;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.domain.entity.User;
+import com.springleaf.zhihui.model.entity.User;
 
 public interface UserService {
     // 用户注册

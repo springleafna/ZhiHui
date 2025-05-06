@@ -1,18 +1,17 @@
 package com.springleaf.zhihui.service.impl;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.domain.dto.DailyTaskDTO;
-import com.springleaf.zhihui.domain.dto.DailyTaskUpdateDTO;
-import com.springleaf.zhihui.domain.entity.DailyTask;
-import com.springleaf.zhihui.domain.vo.DailyTaskListVO;
-import com.springleaf.zhihui.domain.vo.DailyTaskVO;
+import com.springleaf.zhihui.model.dto.DailyTaskDTO;
+import com.springleaf.zhihui.model.dto.DailyTaskUpdateDTO;
+import com.springleaf.zhihui.model.entity.DailyTask;
+import com.springleaf.zhihui.model.vo.DailyTaskListVO;
+import com.springleaf.zhihui.model.vo.DailyTaskVO;
 import com.springleaf.zhihui.mapper.DailyTaskMapper;
 import com.springleaf.zhihui.service.DailyTaskService;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;

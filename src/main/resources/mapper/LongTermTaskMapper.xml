@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.springleaf.zhihui.mapper.LongTermTaskMapper">
+
+    <resultMap id="dataMap" type="com.springleaf.zhihui.model.entity.LongTermTask">
+        <id column="long_term_task_id" property="longTermTaskId" />
+        <result column="category_id" property="categoryId" />
+        <result column="task_name" property="taskName" />
+        <result column="description" property="description" />
+        <result column="due_date" property="dueDate" />
+        <result column="priority" property="priority" />
+        <result column="completed" property="completed" />
+        <result column="sort_order" property="sortOrder" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+        <result column="deleted" property="deleted" />
+    </resultMap>
+
+    <update id="updateLongTermTask">
+        UPDATE tb_long_term_task
+        <set>
+            <if test="taskName != null">task_name = #{taskName},</if>
+            <if test="description != null and description != ''">description = #{description},</if>
+            <if test="dueDate != null">due_date = #{dueDate},</if>
+            <if test="priority != null">priority = #{priority},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder}</if>
+        </set>
+        WHERE long_term_task_id = #{longTermTaskId} AND deleted = 0
+    </update>
+
+    <update id="setLongTermTaskCompleted">
+        UPDATE tb_long_term_task
+        SET completed = 1
+        WHERE long_term_task_id = #{longTermTaskId} AND deleted = 0
+    </update>
+
+
+    <select id="listLongTermTask" resultType="com.springleaf.zhihui.model.entity.LongTermTask">
+        SELECT * FROM tb_long_term_task WHERE category_id = #{categoryId} AND deleted = 0
+    </select>
+
+    <select id="countLongTermTaskByUser" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM tb_long_term_task WHERE category_id = #{categoryId} AND deleted = 0
+    </select>
+
+    <select id="getLongTermTaskById" resultType="com.springleaf.zhihui.model.entity.LongTermTask" resultMap="dataMap">
+        SELECT * FROM tb_long_term_task WHERE long_term_task_id = #{longTermTaskId} AND deleted = 0
+    </select>
+
+    <insert id="saveLongTermTask">
+        INSERT INTO tb_long_term_task (category_id, task_name, description, due_date, priority, completed, sort_order)
+        VALUES (#{categoryId}, #{taskName}, #{description}, #{dueDate}, #{priority}, #{completed}, #{sortOrder})
+    </insert>
+
+    <delete id="deleteLongTermTaskById">
+        DELETE FROM tb_long_term_task WHERE long_term_task_id = #{longTermTaskId}
+    </delete>
+
+</mapper>

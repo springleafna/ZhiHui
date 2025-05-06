@@ -1,22 +1,16 @@
-package com.springleaf.zhihui.domain.entity;
+package com.springleaf.zhihui.model.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.sql.Time;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.util.Date;
 
-/**
- * 每日任务实体类
- */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class DailyTask {
-    private Integer dailyTaskId; // 每日任务ID
+public class DailyTaskDTO {
 
     private Integer userId; // 所属用户ID
 
@@ -30,13 +24,6 @@ public class DailyTask {
 
     private Time endTime; // 结束时间
 
-    private Integer completed; // 完成状态(0:未完成 1:已完成)
-
     private Integer priority; // 优先级(0:低 1:中 2:高)
 
-    private Date createTime; // 创建时间
-
-    private Date updateTime; // 更新时间
-
-    private Integer deleted; // 删除标记(0:正常 1:删除)
 }

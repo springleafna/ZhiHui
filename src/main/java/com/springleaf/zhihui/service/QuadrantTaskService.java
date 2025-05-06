@@ -1,7 +1,7 @@
 package com.springleaf.zhihui.service;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.domain.entity.QuadrantTask;
+import com.springleaf.zhihui.model.entity.QuadrantTask;
 
 public interface QuadrantTaskService {
     Result<QuadrantTask> createTask(QuadrantTask task);

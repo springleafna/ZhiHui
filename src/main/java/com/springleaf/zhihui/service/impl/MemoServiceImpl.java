@@ -1,7 +1,7 @@
 package com.springleaf.zhihui.service.impl;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.domain.entity.Memo;
+import com.springleaf.zhihui.model.entity.Memo;
 import com.springleaf.zhihui.mapper.MemoMapper;
 import com.springleaf.zhihui.service.MemoService;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.springleaf.zhihui.mapper.GroupTaskMapper">
-    <resultMap id="groupTaskResultMap" type="com.springleaf.zhihui.domain.entity.GroupTask">
+    <resultMap id="groupTaskResultMap" type="com.springleaf.zhihui.model.entity.GroupTask">
         <id property="groupId" column="group_id" jdbcType="INTEGER"/>
         <result property="groupName" column="group_name" jdbcType="VARCHAR"/>
         <result property="userId" column="user_id" jdbcType="INTEGER"/>
@@ -11,7 +11,7 @@
         <result property="deleted" column="deleted" jdbcType="TINYINT"/>
     </resultMap>
 
-    <insert id="insertGroupTask" parameterType="com.springleaf.zhihui.domain.entity.GroupTask" useGeneratedKeys="true" keyProperty="groupId">
+    <insert id="insertGroupTask" parameterType="com.springleaf.zhihui.model.entity.GroupTask" useGeneratedKeys="true" keyProperty="groupId">
         INSERT INTO tb_group_task (group_name, user_id, sort_order, create_time, update_time, deleted)
         VALUES (#{groupName}, #{userId}, #{sortOrder}, NOW(), NOW(), 0)
     </insert>
@@ -24,15 +24,15 @@
         UPDATE tb_group_task SET group_name = #{groupName}, update_time = NOW() WHERE group_id = #{groupId}
     </update>
 
-    <select id="selectGroupTaskByGroupId" resultType="com.springleaf.zhihui.domain.entity.GroupTask">
+    <select id="selectGroupTaskByGroupId" resultType="com.springleaf.zhihui.model.entity.GroupTask">
         SELECT * FROM tb_group_task WHERE group_id = #{groupId} AND deleted = 0
     </select>
 
-    <select id="selectGroupTaskByGroupName" resultType="com.springleaf.zhihui.domain.entity.GroupTask">
+    <select id="selectGroupTaskByGroupName" resultType="com.springleaf.zhihui.model.entity.GroupTask">
         SELECT * FROM tb_group_task WHERE group_name LIKE CONCAT('%', #{groupName}, '%') AND deleted = 0
     </select>
 
-    <select id="listGroupTask" resultType="com.springleaf.zhihui.domain.entity.GroupTask">
+    <select id="listGroupTask" resultType="com.springleaf.zhihui.model.entity.GroupTask">
         SELECT * FROM tb_group_task WHERE user_id = #{userId} AND deleted = 0
     </select>
 </mapper>

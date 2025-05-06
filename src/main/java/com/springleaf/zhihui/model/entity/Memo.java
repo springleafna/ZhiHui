@@ -1,4 +1,4 @@
-package com.springleaf.zhihui.domain.entity;
+package com.springleaf.zhihui.model.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -7,19 +7,23 @@ import lombok.NoArgsConstructor;
 import java.util.Date;
 
 /**
- * 任务分组实体类
+ * 便签实体类
  */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class GroupTask {
-    private Integer groupId; // 任务组ID
-
-    private String groupName; // 组名称
+public class Memo {
+    private Integer memoId; // 便签ID
 
     private Integer userId; // 所属用户ID
 
-    private Integer sortOrder = 0; // 排序序号
+    private String title; // 便签标题
+
+    private String content; // 便签内容
+
+    private String color = "#FFFFFF"; // 便签颜色
+
+    private Integer pinned = 0; // 是否置顶(0:否 1:是)
 
     private Date createTime; // 创建时间
 
