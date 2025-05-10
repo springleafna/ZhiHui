@@ -2,7 +2,10 @@ package com.springleaf.zhihui.controller;
 
 import com.springleaf.zhihui.common.Result;
 import com.springleaf.zhihui.model.entity.User;
+import com.springleaf.zhihui.model.vo.UserVO;
 import com.springleaf.zhihui.service.UserService;
+import com.springleaf.zhihui.utils.AccountValidatorUtil;
+import jakarta.annotation.Resource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/user")
 public class UserController {
 
-    @Autowired
+    @Resource
     private UserService userService;
 
     @PostMapping("/register")
@@ -18,10 +21,15 @@ public class UserController {
         return userService.register(user);
     }
 
-    // login
-    @PostMapping("/login")
-    public Result<User> login(@RequestParam String username, @RequestParam String password) {
-        return userService.login(username, password);
+    /**
+     * 密码登录
+     * @param account 手机号/邮箱
+     * @param password 密码
+     * @return 登录结果
+     */
+    @PostMapping("/loginPassword")
+    public Result<UserVO> loginByPassword(@RequestParam String account, @RequestParam String password) {
+        return userService.loginByAccount(account, password);
     }
 
     @GetMapping("/{userId}")

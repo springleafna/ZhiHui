@@ -1,9 +1,15 @@
 package com.springleaf.zhihui.service.impl;
 
+import cn.dev33.satoken.stp.StpUtil;
 import com.springleaf.zhihui.common.Result;
 import com.springleaf.zhihui.model.entity.User;
 import com.springleaf.zhihui.mapper.UserMapper;
+import com.springleaf.zhihui.model.vo.UserVO;
 import com.springleaf.zhihui.service.UserService;
+import com.springleaf.zhihui.utils.AccountValidatorUtil;
+import com.springleaf.zhihui.utils.PasswordUtil;
+import jakarta.annotation.Resource;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
@@ -13,7 +19,7 @@ import java.util.Date;
 @Service
 public class UserServiceImpl implements UserService {
 
-    @Autowired
+    @Resource
     private UserMapper userMapper;
 
     @Override
@@ -76,6 +82,63 @@ public class UserServiceImpl implements UserService {
         // 返回用户信息(不包含密码)
         user.setPassword(null);
         return Result.success(user);
+    }
+
+    @Override
+    public Result<UserVO> loginByAccount(String account, String password) {
+        // 1. 校验账号格式是手机号还是邮箱
+        AccountValidatorUtil.AccountType accountType = AccountValidatorUtil.detectAccountType(account);
+        if (accountType == null) {
+            return Result.error("账号格式无效");
+        }
+
+        UserVO userVO = new UserVO();
+        User user;
+
+        // 2. 根据不同类型处理
+        switch (accountType) {
+            case CHINA_PHONE:
+                // 手机号登录逻辑
+                user = userMapper.selectByPhone(account);
+                if (user == null) {
+                    return Result.error("账号或密码输入错误！");
+                }
+                // 检查账号状态
+                if (user.getAccountStatus() == 0) {
+                    return Result.error("账号已被禁用");
+                }
+                // 验证密码
+                if (!PasswordUtil.matches(password, user.getPassword())) {
+                    return Result.error("账号或密码输入错误！");
+                }
+                // 更新最后登录时间
+                userMapper.updateLastLoginTime(user.getUserId(), new Date());
+                BeanUtils.copyProperties(user, userVO);
+            break;
+            case EMAIL:
+                // 邮箱登录逻辑
+                user = userMapper.selectByEmail(account);
+                if (user == null) {
+                    return Result.error("账号或密码输入错误！");
+                }
+                // 检查账号状态
+                if (user.getAccountStatus() == 0) {
+                    return Result.error("账号已被禁用");
+                }
+                // 验证密码
+                if (!PasswordUtil.matches(password, user.getPassword())) {
+                    return Result.error("账号或密码输入错误！");
+                }
+                // 更新最后登录时间
+                userMapper.updateLastLoginTime(user.getUserId(), new Date());
+                BeanUtils.copyProperties(user, userVO);
+            break;
+            default:
+                return Result.error("暂不支持该登录方式");
+        }
+        StpUtil.login(user.getUserId());
+        userVO.setToken(StpUtil.getTokenValue());
+        return Result.success(userVO);
     }
 
     @Override
@@ -146,5 +209,25 @@ public class UserServiceImpl implements UserService {
     @Override
     public boolean isPhoneExist(String phone) {
         return phone != null && userMapper.selectByPhone(phone) != null;
+    }
+
+    // 登录逻辑
+    public Result<UserVO> loginLogic(String account, String password, User user, UserVO userVO) {
+        if (user == null) {
+            return Result.error("账号或密码输入错误！");
+        }
+        // 检查账号状态
+        if (user.getAccountStatus() == 0) {
+            return Result.error("账号已被禁用");
+        }
+        // 验证密码
+        String encryptedPassword = DigestUtils.md5DigestAsHex(password.getBytes());
+        if (!encryptedPassword.equals(user.getPassword())) {
+            return Result.error("账号或密码输入错误！");
+        }
+        // 更新最后登录时间
+        userMapper.updateLastLoginTime(user.getUserId(), new Date());
+        BeanUtils.copyProperties(user, userVO);
+        return Result.success(userVO);
     }
 }
