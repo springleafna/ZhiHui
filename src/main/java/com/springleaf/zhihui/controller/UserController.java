@@ -1,6 +1,7 @@
 package com.springleaf.zhihui.controller;
 
 import com.springleaf.zhihui.common.Result;
+import com.springleaf.zhihui.model.dto.UserRegisterDTO;
 import com.springleaf.zhihui.model.entity.User;
 import com.springleaf.zhihui.model.vo.UserVO;
 import com.springleaf.zhihui.service.UserService;
@@ -17,8 +18,8 @@ public class UserController {
     private UserService userService;
 
     @PostMapping("/register")
-    public Result<User> register(@RequestBody User user) {
-        return userService.register(user);
+    public Result<Void> register(@RequestBody UserRegisterDTO userRegisterDTO) {
+        return userService.register(userRegisterDTO);
     }
 
     /**

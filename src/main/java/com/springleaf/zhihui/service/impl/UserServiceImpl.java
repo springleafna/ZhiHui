@@ -2,6 +2,7 @@ package com.springleaf.zhihui.service.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
 import com.springleaf.zhihui.common.Result;
+import com.springleaf.zhihui.model.dto.UserRegisterDTO;
 import com.springleaf.zhihui.model.entity.User;
 import com.springleaf.zhihui.mapper.UserMapper;
 import com.springleaf.zhihui.model.vo.UserVO;
@@ -23,24 +24,26 @@ public class UserServiceImpl implements UserService {
     private UserMapper userMapper;
 
     @Override
-    public Result<User> register(User user) {
+    public Result<Void> register(UserRegisterDTO userRegisterDTO) {
         // 检查用户名是否已存在
-        if (isUsernameExist(user.getUsername())) {
+        if (isUsernameExist(userRegisterDTO.getUsername())) {
             return Result.error("用户名已存在");
         }
 
         // 检查邮箱是否已存在
-        if (user.getEmail() != null && isEmailExist(user.getEmail())) {
+        if (userRegisterDTO.getEmail() != null && isEmailExist(userRegisterDTO.getEmail())) {
             return Result.error("邮箱已存在");
         }
 
         // 检查手机号是否已存在
-        if (user.getPhone() != null && isPhoneExist(user.getPhone())) {
+        if (userRegisterDTO.getPhone() != null && isPhoneExist(userRegisterDTO.getPhone())) {
             return Result.error("手机号已存在");
         }
 
+        User user = new User();
+        BeanUtils.copyProperties(userRegisterDTO, user);
         // 密码加密
-        String encryptedPassword = DigestUtils.md5DigestAsHex(user.getPassword().getBytes());
+        String encryptedPassword = DigestUtils.md5DigestAsHex(userRegisterDTO.getPassword().getBytes());
         user.setPassword(encryptedPassword);
 
         // 设置默认状态和删除标记
@@ -52,9 +55,9 @@ public class UserServiceImpl implements UserService {
         // 插入用户
         int result = userMapper.insert(user);
         if (result > 0) {
-            return Result.success(user);
+            return Result.success();
         }
-        return Result.error("注册失败");
+        return Result.error("注册失败！");
     }
 
     @Override

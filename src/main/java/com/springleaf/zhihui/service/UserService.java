@@ -1,12 +1,13 @@
 package com.springleaf.zhihui.service;
 
 import com.springleaf.zhihui.common.Result;
+import com.springleaf.zhihui.model.dto.UserRegisterDTO;
 import com.springleaf.zhihui.model.entity.User;
 import com.springleaf.zhihui.model.vo.UserVO;
 
 public interface UserService {
     // 用户注册
-    Result<User> register(User user);
+    Result<Void> register(UserRegisterDTO userRegisterDTO);
 
     // 用户登录
     Result<User> login(String username, String password);
