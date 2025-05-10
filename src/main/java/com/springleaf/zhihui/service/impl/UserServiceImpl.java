@@ -1,6 +1,7 @@
 package com.springleaf.zhihui.service.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
+import cn.dev33.satoken.stp.parameter.SaLoginParameter;
 import com.springleaf.zhihui.common.Result;
 import com.springleaf.zhihui.model.dto.UserRegisterDTO;
 import com.springleaf.zhihui.model.entity.User;
@@ -139,7 +140,7 @@ public class UserServiceImpl implements UserService {
             default:
                 return Result.error("暂不支持该登录方式");
         }
-        StpUtil.login(user.getUserId());
+        StpUtil.login(user.getUserId(), new SaLoginParameter());
         userVO.setToken(StpUtil.getTokenValue());
         return Result.success(userVO);
     }
