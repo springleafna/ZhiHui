@@ -16,7 +16,7 @@ public interface DailyTaskService {
     /**
      * 根据用户ID和日期显示今天的任务列表
      */
-    Result<DailyTaskListVO> listDailyTaskByUserId(Integer userId, Date taskDate);
+    Result<DailyTaskListVO> listDailyTaskByUserId(Date taskDate);
 
     /**
      * 更新每日任务状态为已完成

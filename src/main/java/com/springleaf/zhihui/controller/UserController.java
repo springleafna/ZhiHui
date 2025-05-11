@@ -1,8 +1,5 @@
 package com.springleaf.zhihui.controller;
 
-import cn.dev33.satoken.SaManager;
-import cn.dev33.satoken.annotation.SaCheckLogin;
-import cn.dev33.satoken.dao.SaTokenDao;
 import cn.dev33.satoken.stp.StpUtil;
 import com.springleaf.zhihui.common.Result;
 import com.springleaf.zhihui.model.dto.UserLoginDTO;
@@ -10,11 +7,9 @@ import com.springleaf.zhihui.model.dto.UserRegisterDTO;
 import com.springleaf.zhihui.model.entity.User;
 import com.springleaf.zhihui.model.vo.UserVO;
 import com.springleaf.zhihui.service.UserService;
-import com.springleaf.zhihui.utils.AccountValidatorUtil;
 import com.springleaf.zhihui.utils.ThreadLocalUtil;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -44,18 +39,12 @@ public class UserController {
     /**
      * 退出登录
      */
-    @SaCheckLogin
     @GetMapping("/logout")
     public Result<Void> logout() {
         try {
             String token = StpUtil.getTokenValue();
             log.info("退出Token: {}", token);
 
-            // 1. 加入黑名单（需Redis）
-            SaTokenDao dao = SaManager.getSaTokenDao();
-            dao.set("jwt-blacklist:" + token, "1", StpUtil.getTokenTimeout());
-
-            // 2. 清理会话
             StpUtil.logout();
             return Result.success();
         } finally {

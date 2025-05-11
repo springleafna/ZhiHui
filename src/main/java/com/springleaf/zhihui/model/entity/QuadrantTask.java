@@ -15,7 +15,7 @@ import java.util.Date;
 public class QuadrantTask {
     private Integer quadrantTaskId; // 象限任务ID
 
-    private Integer userId; // 所属用户ID
+    private Long userId; // 所属用户ID
 
     private String title; // 任务标题
 

@@ -8,7 +8,9 @@ import com.springleaf.zhihui.model.vo.DailyTaskListVO;
 import com.springleaf.zhihui.model.vo.DailyTaskVO;
 import com.springleaf.zhihui.mapper.DailyTaskMapper;
 import com.springleaf.zhihui.service.DailyTaskService;
+import com.springleaf.zhihui.utils.ThreadLocalUtil;
 import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
@@ -17,6 +19,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@Slf4j
 public class DailyTaskServiceImpl implements DailyTaskService {
     @Resource
     private DailyTaskMapper dailyTaskMapper;
@@ -24,7 +27,12 @@ public class DailyTaskServiceImpl implements DailyTaskService {
     @Override
     public Result<Void> saveDailyTask(DailyTaskDTO dailyTaskDTO) {
         DailyTask dailyTask = new DailyTask();
+        Long userId = ThreadLocalUtil.get();
+        if (userId == null) {
+            Result.error("用户Id不能为空！");
+        }
         BeanUtils.copyProperties(dailyTaskDTO, dailyTask);
+        dailyTask.setUserId(userId);
         int insert = dailyTaskMapper.saveDailyTask(dailyTask);
         if (insert > 0) {
             return Result.success();
@@ -33,8 +41,10 @@ public class DailyTaskServiceImpl implements DailyTaskService {
     }
 
     @Override
-    public Result<DailyTaskListVO> listDailyTaskByUserId(Integer userId, Date taskDate) {
+    public Result<DailyTaskListVO> listDailyTaskByUserId(Date taskDate) {
+        Long userId = ThreadLocalUtil.get();
         // 检查 userId 和 taskDate 是否都为空
+        log.info("获取每日任务列表: userId = {} taskDate = {}", userId, taskDate);
         if (userId == null || taskDate == null) {
             return Result.error("用户Id和任务日期不能为空！");
         }

@@ -14,9 +14,10 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 public class DailyTask {
+
     private Integer dailyTaskId; // 每日任务ID
 
-    private Integer userId; // 所属用户ID
+    private Long userId; // 所属用户ID
 
     private Date taskDate; // 任务日期
 
