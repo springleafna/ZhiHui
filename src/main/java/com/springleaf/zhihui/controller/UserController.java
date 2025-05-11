@@ -5,6 +5,7 @@ import cn.dev33.satoken.annotation.SaCheckLogin;
 import cn.dev33.satoken.dao.SaTokenDao;
 import cn.dev33.satoken.stp.StpUtil;
 import com.springleaf.zhihui.common.Result;
+import com.springleaf.zhihui.model.dto.UserLoginDTO;
 import com.springleaf.zhihui.model.dto.UserRegisterDTO;
 import com.springleaf.zhihui.model.entity.User;
 import com.springleaf.zhihui.model.vo.UserVO;
@@ -34,13 +35,10 @@ public class UserController {
 
     /**
      * 密码登录
-     * @param account 手机号/邮箱
-     * @param password 密码
-     * @return 登录结果
      */
     @PostMapping("/loginPassword")
-    public Result<UserVO> loginByPassword(@RequestParam String account, @RequestParam String password) {
-        return userService.loginByAccount(account, password);
+    public Result<UserVO> loginByPassword(@RequestBody UserLoginDTO userLoginDTO) {
+        return userService.loginByAccount(userLoginDTO.getAccount(), userLoginDTO.getPassword());
     }
 
     /**
