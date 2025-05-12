@@ -1,27 +1,55 @@
 package com.springleaf.zhihui.controller;
 
+import cn.dev33.satoken.stp.StpUtil;
 import com.springleaf.zhihui.common.Result;
+import com.springleaf.zhihui.model.dto.UserLoginDTO;
+import com.springleaf.zhihui.model.dto.UserRegisterDTO;
 import com.springleaf.zhihui.model.entity.User;
+import com.springleaf.zhihui.model.vo.UserVO;
 import com.springleaf.zhihui.service.UserService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.springleaf.zhihui.utils.ThreadLocalUtil;
+import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/user")
+@Slf4j
 public class UserController {
 
-    @Autowired
+    @Resource
     private UserService userService;
 
+    /**
+     * 注册
+     */
     @PostMapping("/register")
-    public Result<User> register(@RequestBody User user) {
-        return userService.register(user);
+    public Result<Void> register(@RequestBody UserRegisterDTO userRegisterDTO) {
+        return userService.register(userRegisterDTO);
     }
 
-    // login
-    @PostMapping("/login")
-    public Result<User> login(@RequestParam String username, @RequestParam String password) {
-        return userService.login(username, password);
+    /**
+     * 密码登录
+     */
+    @PostMapping("/loginPassword")
+    public Result<UserVO> loginByPassword(@RequestBody UserLoginDTO userLoginDTO) {
+        return userService.loginByAccount(userLoginDTO.getAccount(), userLoginDTO.getPassword());
+    }
+
+    /**
+     * 退出登录
+     */
+    @GetMapping("/logout")
+    public Result<Void> logout() {
+        try {
+            String token = StpUtil.getTokenValue();
+            log.info("退出Token: {}", token);
+
+            StpUtil.logout();
+            return Result.success();
+        } finally {
+            ThreadLocalUtil.remove();
+        }
     }
 
     @GetMapping("/{userId}")

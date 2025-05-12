@@ -1,6 +1,8 @@
 server:
   port: 9080
 spring:
+  jackson:
+    time-zone: GMT+8
   datasource:
     #连接到本地计算机上的 MySQL 数据库，数据库名称为 blog，使用 Unicode 编码和 UTF-8 字符集，同时设置时区为 UTC，以确保时间的准确性和字符的正确显示。
     #useSSL=false：这个参数的设置表示在与 MySQL 数据库建立连接时不启用 SSL 加密
@@ -8,9 +10,35 @@ spring:
     username: root
     password: 1234
     driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      port: 6379
+      host: localhost
+      database: 3
 mybatis:
   mapper-locations: classpath:/mapper/*.xml
 logging:
   level:
     com.springleaf.zhihui.mapper: DEBUG
     java.sql: DEBUG
+sa-token:
+  # token 名称（同时也是 cookie 名称）
+  token-name: Authorization
+  # token 有效期（单位：秒） 默认30天，-1 代表永久有效 这里是一天
+  timeout: 86400
+  # token 最低活跃频率（单位：秒），如果 token 超过此时间没有访问系统就会被冻结，默认-1 代表不限制，永不冻结
+  active-timeout: -1
+  # 是否允许同一账号多地同时登录 （为 true 时允许一起登录, 为 false 时新登录挤掉旧登录）
+  is-concurrent: false
+  # 在多人登录同一账号时，是否共用一个 token （为 true 时所有登录共用一个 token, 为 false 时每次登录新建一个 token）
+  is-share: true
+  # token 风格（默认可取值：uuid、simple-uuid、random-32、random-64、random-128、tik）
+  token-style: jwt
+  # 是否输出操作日志
+  is-log: true
+  # jwt秘钥
+  jwt-secret-key: yjwcwjcgj
+  # 是否尝试从 cookie 里读取 Token，此值为 false 后，StpUtil.login(id) 登录时也不会再往前端注入Cookie
+  #  注意：当使用 redis 作为缓存数据时要将 此关闭，否则不会将redis作为缓存，而是继续使用cookie
+  is-read-cookie: false
+  is-read-header: true

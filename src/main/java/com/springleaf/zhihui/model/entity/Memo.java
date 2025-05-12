@@ -15,7 +15,7 @@ import java.util.Date;
 public class Memo {
     private Integer memoId; // 便签ID
 
-    private Integer userId; // 所属用户ID
+    private Long userId; // 所属用户ID
 
     private String title; // 便签标题
 

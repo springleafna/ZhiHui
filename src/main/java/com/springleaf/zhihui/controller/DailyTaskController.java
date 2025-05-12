@@ -6,6 +6,7 @@ import com.springleaf.zhihui.model.dto.DailyTaskUpdateDTO;
 import com.springleaf.zhihui.model.vo.DailyTaskListVO;
 import com.springleaf.zhihui.service.DailyTaskService;
 import jakarta.annotation.Resource;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Date;
@@ -29,8 +30,11 @@ public class DailyTaskController {
      * 查看当前用户某天的每日任务列表
      */
     @GetMapping("/list")
-    public Result<DailyTaskListVO> listDailyTaskByUserId(@RequestParam Integer userId, @RequestParam Date taskDate) {
-        return dailyTaskService.listDailyTaskByUserId(userId, taskDate);
+    public Result<DailyTaskListVO> listDailyTaskByUserId(
+            @RequestParam
+            @DateTimeFormat(pattern = "yyyy-MM-dd")
+            Date taskDate) {
+        return dailyTaskService.listDailyTaskByUserId(taskDate);
     }
 
     /**

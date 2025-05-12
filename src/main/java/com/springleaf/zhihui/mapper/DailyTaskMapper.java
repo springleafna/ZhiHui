@@ -13,12 +13,12 @@ public interface DailyTaskMapper {
     /**
      * 根据用户ID和日期显示某天的完成的任务列表
      */
-    List<DailyTask> listDailyTaskCompleted(@Param("userId") Integer userId, @Param("taskDate") Date taskDate);
+    List<DailyTask> listDailyTaskCompleted(@Param("userId") Long userId, @Param("taskDate") Date taskDate);
 
     /**
      * 根据用户ID和日期显示某天未完成的任务列表
      */
-    List<DailyTask> listDailyTaskNotCompleted(@Param("userId") Integer userId, @Param("taskDate") Date taskDate);
+    List<DailyTask> listDailyTaskNotCompleted(@Param("userId") Long userId, @Param("taskDate") Date taskDate);
 
     /**
             * 新增每日任务

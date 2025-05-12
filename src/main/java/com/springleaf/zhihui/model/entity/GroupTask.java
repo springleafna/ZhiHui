@@ -17,7 +17,7 @@ public class GroupTask {
 
     private String groupName; // 组名称
 
-    private Integer userId; // 所属用户ID
+    private Long userId; // 所属用户ID
 
     private Integer sortOrder = 0; // 排序序号
 

@@ -56,7 +56,7 @@
     </update>
 
     <delete id="deleteDailyTaskById">
-        DELETE FROM tb_daily_task WHERE daily_task_id = #{dailyTaskId} AND deleted = 0
+        UPDATE tb_daily_task SET deleted = 1 WHERE daily_task_id = #{dailyTaskId} AND deleted = 0
     </delete>
 
     <update id="updateDailyTaskById">
