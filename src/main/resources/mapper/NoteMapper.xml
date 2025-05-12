@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.springleaf.zhihui.mapper.NoteMapper">
+    <resultMap id="NoteResultMap" type="com.springleaf.zhihui.model.entity.Note">
+        <id property="noteId" column="note_id" jdbcType="BIGINT"/>
+        <result property="userId" column="user_id" jdbcType="BIGINT"/>
+        <result property="noteCategoryId" column="note_category_id" jdbcType="BIGINT"/>
+        <result property="title" column="title" jdbcType="VARCHAR"/>
+        <result property="content" column="content" jdbcType="VARCHAR"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="topFlag" column="top_flag" jdbcType="TINYINT"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="deleted" column="deleted" jdbcType="TINYINT"/>
+    </resultMap>
+    <insert id="insertNote" parameterType="com.springleaf.zhihui.model.entity.Note" useGeneratedKeys="true" keyProperty="noteId">
+        INSERT INTO tb_note (user_id, note_category_id, title, content, status, top_flag, create_time, update_time, deleted)
+        VALUES (#{userId}, #{noteCategoryId}, #{title}, #{content}, #{status}, #{topFlag}, NOW(), NOW(), #{deleted})
+    </insert>
+
+    <delete id="deleteNote">
+        UPDATE tb_note SET deleted = 1 WHERE note_id = #{noteId}
+    </delete>
+
+    <update id="updateNote">
+        UPDATE tb_note SET user_id = #{userId}, note_category_id = #{noteCategoryId}, title = #{title}, content = #{content}, status = #{status}, top_flag = #{topFlag}, update_time = NOW() WHERE note_id = #{noteId}
+    </update>
+
+    <select id="selectNoteByNoteId" resultType="com.springleaf.zhihui.model.entity.Note">
+        SELECT * FROM tb_note WHERE note_id = #{noteId} AND deleted = 0 AND status = 1
+    </select>
+
+    <select id="selectNoteListByUserId" resultType="com.springleaf.zhihui.model.entity.Note">
+        SELECT * FROM tb_note WHERE user_id = #{userId} AND deleted = 0 AND status = 1
+    </select>
+
+    <select id="selectNoteListByUserIdAndNoteCategoryId" resultType="com.springleaf.zhihui.model.entity.Note">
+        SELECT * FROM tb_note WHERE user_id = #{userId} AND note_category_id = #{noteCategoryId} AND deleted = 0 AND status = 1
+    </select>
+</mapper>
