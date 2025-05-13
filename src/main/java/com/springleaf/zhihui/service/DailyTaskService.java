@@ -21,7 +21,7 @@ public interface DailyTaskService {
     /**
      * 更新每日任务状态为已完成
      */
-    Result<Void> updateDailyTaskCompleted(Integer dailyTaskId);
+    Result<Void> updateDailyTaskCompleted(Integer dailyTaskId, Integer completed);
 
     /**
      * 删除每日任务

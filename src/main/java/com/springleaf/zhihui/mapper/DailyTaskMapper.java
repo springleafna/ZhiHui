@@ -29,7 +29,7 @@ public interface DailyTaskMapper {
     /**
      * 更新每日任务状态为已完成
      */
-    void updateDailyTaskCompleted(Integer dailyTaskId);
+    void updateDailyTaskCompleted(@Param("dailyTaskId") Integer dailyTaskId, @Param("completed") Integer completed);
 
     /**
      * 删除每日任务

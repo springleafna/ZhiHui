@@ -1,5 +1,8 @@
 package com.springleaf.zhihui;
 
+import com.springleaf.zhihui.mapper.GroupTaskMapper;
+import com.springleaf.zhihui.model.entity.GroupTask;
+import com.springleaf.zhihui.service.LongTermTaskService;
 import com.springleaf.zhihui.utils.PasswordUtil;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
@@ -9,6 +12,7 @@ import org.redisson.api.RedissonClient;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.util.DigestUtils;
 
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 @SpringBootTest
@@ -17,13 +21,13 @@ public class ApiTest {
 
     @Resource
     private RedissonClient redissonClient;
+    @Resource
+    private LongTermTaskService longTermTaskService;
+    @Resource
+    private GroupTaskMapper groupTaskMapper;
     @Test
     public void test(){
-        // 写入测试数据
-        RBucket<String> bucket = redissonClient.getBucket("test-key");
-        bucket.set("test-value", 60, TimeUnit.SECONDS);
-
-        // 读取数据
-        System.out.println("写入成功，当前值: " + bucket.get());
+        List<GroupTask> groupTasks = groupTaskMapper.listGroupTask(1l);
+        System.out.println(groupTasks);
     }
 }

@@ -34,8 +34,13 @@
         WHERE long_term_task_id = #{longTermTaskId} AND deleted = 0
     </update>
 
+    <update id="updateLongTermTaskCompleted">
+        UPDATE tb_long_term_task
+        SET completed = #{completed}
+        WHERE long_term_task_id = #{longTermTaskId} AND deleted = 0
+    </update>
 
-    <select id="listLongTermTask" resultType="com.springleaf.zhihui.model.entity.LongTermTask">
+    <select id="listLongTermTask" resultMap="dataMap">
         SELECT * FROM tb_long_term_task WHERE category_id = #{categoryId} AND deleted = 0
     </select>
 
@@ -49,11 +54,30 @@
 
     <insert id="saveLongTermTask">
         INSERT INTO tb_long_term_task (category_id, task_name, description, due_date, priority, completed, sort_order)
-        VALUES (#{categoryId}, #{taskName}, #{description}, #{dueDate}, #{priority}, #{completed}, #{sortOrder})
+        VALUES (#{categoryId}, #{taskName}, #{description}, #{dueDate}, #{priority}, 0, #{sortOrder})
     </insert>
 
     <delete id="deleteLongTermTaskById">
-        DELETE FROM tb_long_term_task WHERE long_term_task_id = #{longTermTaskId}
+        UPDATE tb_long_term_task SET deleted = 1 WHERE long_term_task_id = #{longTermTaskId}
     </delete>
+
+    <update id="deleteTaskByCategoryIdList">
+        UPDATE tb_long_term_task SET deleted = 1 WHERE category_id IN
+        <foreach collection="categoryIdList" item="categoryId" open="(" separator="," close=")">
+            #{categoryId}
+        </foreach>
+    </update>
+
+    <update id="deleteTaskByCategoryId">
+        UPDATE tb_long_term_task SET deleted = 1 WHERE category_id = #{categoryId}
+    </update>
+
+    <select id="batchSelectByCategoryIds" resultMap="dataMap">
+        SELECT * FROM tb_long_term_task WHERE category_id IN
+        <foreach collection="categoryIds" item="categoryId" open="(" separator="," close=")">
+            #{categoryId}
+        </foreach>
+        AND deleted = 0
+    </select>
 
 </mapper>

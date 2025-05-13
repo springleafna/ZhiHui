@@ -1,4 +1,4 @@
-package com.springleaf.zhihui.model.vo;
+package com.springleaf.zhihui.model.dto.longtermtask;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -6,13 +6,12 @@ import lombok.NoArgsConstructor;
 
 import java.util.Date;
 
-/**
- * 返回给前端的长期任务VO实体类
- */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class LongTermTaskVO {
+public class LongTermTaskUpdateDTO {
+
+    private Integer longTermTaskId; // 长期任务Id
 
     private String taskName; // 任务名称
 
@@ -21,9 +20,5 @@ public class LongTermTaskVO {
     private Date dueDate; // 截止时间
 
     private Integer priority; // 优先级(0:低 1:中 2:高)
-
-    private Integer completed; // 完成状态(0:未完成 1:已完成)
-
-    private Integer sortOrder; // 排序序号
 
 }

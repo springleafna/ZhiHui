@@ -38,11 +38,11 @@ public class DailyTaskController {
     }
 
     /**
-     * 将某条任务设置为完成状态
+     * 将某条任务设置为完成/未完成状态
      */
     @PutMapping("/complete")
-    public Result<Void> updateDailyTaskCompleted(@RequestParam Integer dailyTaskId) {
-        return dailyTaskService.updateDailyTaskCompleted(dailyTaskId);
+    public Result<Void> updateDailyTaskCompleted(@RequestParam Integer dailyTaskId, @RequestParam Integer completed) {
+        return dailyTaskService.updateDailyTaskCompleted(dailyTaskId, completed);
     }
 
     /**

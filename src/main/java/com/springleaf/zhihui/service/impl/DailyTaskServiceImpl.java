@@ -82,14 +82,12 @@ public class DailyTaskServiceImpl implements DailyTaskService {
         }
     }
 
-
-
     @Override
-    public Result<Void> updateDailyTaskCompleted(Integer dailyTaskId) {
+    public Result<Void> updateDailyTaskCompleted(Integer dailyTaskId, Integer completed) {
         if (dailyTaskId == null) {
             return Result.error("每日任务Id不能为空！");
         }
-        dailyTaskMapper.updateDailyTaskCompleted(dailyTaskId);
+        dailyTaskMapper.updateDailyTaskCompleted(dailyTaskId, completed);
         return Result.success();
     }
 

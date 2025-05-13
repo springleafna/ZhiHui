@@ -1,6 +1,7 @@
 package com.springleaf.zhihui.controller;
 
 import com.springleaf.zhihui.common.Result;
+import com.springleaf.zhihui.model.dto.longtermtask.CategoryTaskDTO;
 import com.springleaf.zhihui.model.entity.CategoryTask;
 import com.springleaf.zhihui.service.CategoryTaskService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,14 +16,20 @@ public class CategoryTaskController {
     @Autowired
     private CategoryTaskService categoryTaskService;
 
-    @PostMapping("/insertCategoryTask")
-    public Result<Void> insertCategoryTask(@RequestBody CategoryTask categoryTask) {
-        return categoryTaskService.insertCategoryTask(categoryTask);
+    /**
+     * 新增任务类
+     */
+    @PostMapping("/insert")
+    public Result<Void> insertCategoryTask(@RequestBody CategoryTaskDTO categoryTaskDTO) {
+        return categoryTaskService.insertCategoryTask(categoryTaskDTO);
     }
 
-    @DeleteMapping("/deleteCategoryTask/{categoryTaskId}")
-    public Result<Void> deleteCategoryTask(@PathVariable("categoryTaskId") Integer categoryTaskId) {
-        return categoryTaskService.deleteCategoryTask(categoryTaskId);
+    /**
+     * 删除任务类 同时删除该类下的所有长期任务
+     */
+    @DeleteMapping("/delete")
+    public Result<Void> deleteCategoryTask(@RequestParam Integer categoryId) {
+        return categoryTaskService.deleteCategoryTask(categoryId);
     }
 
     @PutMapping("/updateCategoryTask")

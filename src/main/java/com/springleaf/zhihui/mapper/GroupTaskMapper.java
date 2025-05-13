@@ -21,5 +21,5 @@ public interface GroupTaskMapper {
     /**
      * 获取用户的所有任务组
      */
-    List<GroupTask> listGroupTask(Integer userId);
+    List<GroupTask> listGroupTask(Long userId);
 }

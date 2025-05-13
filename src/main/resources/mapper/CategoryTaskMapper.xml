@@ -12,24 +12,40 @@
     </resultMap>
 
     <insert id="insertCategoryTask" parameterType="com.springleaf.zhihui.model.entity.CategoryTask" useGeneratedKeys="true" keyProperty="categoryId">
-        INSERT INTO tb_category_task (group_id, category_name, sort_order, create_time, update_time, deleted)
-        VALUES (#{groupId}, #{categoryName}, #{sortOrder}, NOW(), NOW(), 0)
+        INSERT INTO tb_category_task (group_id, category_name, create_time, update_time, deleted)
+        VALUES (#{groupId}, #{categoryName}, NOW(), NOW(), 0)
     </insert>
 
-    <delete id="deleteCategoryTask">
+    <update id="deleteCategoryTask">
         UPDATE tb_category_task SET deleted = 1 WHERE category_id = #{categoryId}
-    </delete>
+    </update>
+
+    <update id="deleteCategoryTaskByGroupIdList">
+        UPDATE tb_category_task SET deleted = 1 WHERE group_id = #{groupId}
+    </update>
 
     <update id="updateCategoryTask">
         UPDATE tb_category_task SET group_id = #{groupId}, category_name = #{categoryName}, sort_order = #{sortOrder}, update_time = NOW() WHERE category_id = #{categoryId}
     </update>
 
-    <select id="selectCategoryTaskByCategoryId" resultType="com.springleaf.zhihui.model.entity.CategoryTask">
+    <select id="selectCategoryTaskByCategoryId" resultMap="CategoryTaskResultMap">
         SELECT * FROM tb_category_task WHERE category_id = #{categoryId} AND deleted = 0
     </select>
 
-    <select id="selectListCategoryTaskByGroupId" resultType="com.springleaf.zhihui.model.entity.CategoryTask">
+    <select id="selectListCategoryTaskByGroupId" resultMap="CategoryTaskResultMap">
         SELECT * FROM tb_category_task WHERE group_id = #{groupId} AND deleted = 0
+    </select>
+
+    <select id="batchSelectByGroupIds" resultMap="CategoryTaskResultMap">
+        SELECT * FROM tb_category_task WHERE group_id IN
+        <foreach item="groupId" collection="groupIds" open="(" separator="," close=")">
+            #{groupId}
+        </foreach>
+        AND deleted = 0
+    </select>
+
+    <select id="getCategoryIdList" resultType="java.lang.Integer">
+        SELECT category_id FROM tb_category_task WHERE group_id = #{groupId} AND deleted = 0
     </select>
 
 </mapper>

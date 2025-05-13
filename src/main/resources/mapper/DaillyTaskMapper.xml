@@ -48,11 +48,8 @@
         )
     </insert>
 
-
-
-
     <update id="updateDailyTaskCompleted">
-        UPDATE tb_daily_task SET completed = 1 WHERE daily_task_id = #{dailyTaskId} AND deleted = 0
+        UPDATE tb_daily_task SET completed = #{completed} WHERE daily_task_id = #{dailyTaskId} AND deleted = 0
     </update>
 
     <delete id="deleteDailyTaskById">

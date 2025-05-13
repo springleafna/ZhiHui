@@ -1,13 +1,14 @@
 package com.springleaf.zhihui.service;
 
 import com.springleaf.zhihui.common.Result;
+import com.springleaf.zhihui.model.dto.longtermtask.CategoryTaskDTO;
 import com.springleaf.zhihui.model.entity.CategoryTask;
 
 import java.util.List;
 
 public interface CategoryTaskService {
     //新增任务类
-    Result<Void> insertCategoryTask(CategoryTask categoryTask);
+    Result<Void> insertCategoryTask(CategoryTaskDTO categoryTaskDTO);
 
     //删除任务类
     Result<Void> deleteCategoryTask(Integer categoryId);

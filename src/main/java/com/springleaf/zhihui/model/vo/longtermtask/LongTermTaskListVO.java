@@ -1,5 +1,6 @@
-package com.springleaf.zhihui.model.vo;
+package com.springleaf.zhihui.model.vo.longtermtask;
 
+import com.springleaf.zhihui.model.vo.longtermtask.LongTermTaskVO;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
