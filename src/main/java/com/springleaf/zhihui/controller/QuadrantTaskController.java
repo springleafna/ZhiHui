@@ -7,13 +7,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 
-/**
- * @autor:CWJ
- * @time:2025/4/29
- **/
-
-
-
 @RestController
 @RequestMapping("/api/quadrant-task")
 public class QuadrantTaskController {

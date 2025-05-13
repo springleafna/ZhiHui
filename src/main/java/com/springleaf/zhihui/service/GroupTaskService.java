@@ -10,7 +10,7 @@ import java.util.List;
 public interface GroupTaskService {
     Result<Void> insertGroupTask(GroupTaskDTO groupTaskDTO);
 
-    Result<Void> deleteGroupTask(Integer groupId);
+    Result<Void> deleteGroupTask(Integer groupId) throws Exception;
 
     Result<Void> updateGroupTask(GroupTask groupTask);
 

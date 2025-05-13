@@ -13,6 +13,7 @@ import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -50,22 +51,35 @@ public class GroupTaskServiceImpl implements GroupTaskService {
         return Result.error("任务组创建失败！");
     }
 
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     @Override
-    public Result<Void> deleteGroupTask(Integer groupId) {
+    public Result<Void> deleteGroupTask(Integer groupId) throws Exception {
+        // 1. 校验任务组是否存在
         GroupTask groupTask = groupTaskMapper.selectGroupTaskByGroupId(groupId);
         if (groupTask == null) {
             return Result.error("该任务组不存在");
         }
-        // 1.获取该组下的所有任务类ID
-        List<Integer> categoryIdList = categoryTaskMapper.getCategoryIdList(groupId);
-        // 2.软删除每个任务类ID下的所有任务
-        longTermTaskMapper.deleteTaskByCategoryIdList(categoryIdList);
-        // 3.软删除该groupId下的所有任务类
-        categoryTaskMapper.deleteCategoryTaskByGroupIdList(groupId);
-        // 4.软删除该任务组
-        groupTaskMapper.deleteGroupTaskByGroupId(groupId);
-        return Result.success();
+
+        try {
+            // 2. 获取该组下的所有任务类ID（可能为空集合）
+            List<Integer> categoryIdList = categoryTaskMapper.getCategoryIdList(groupId);
+
+            // 3. 只有当存在任务类时才执行任务删除
+            if (!CollectionUtils.isEmpty(categoryIdList)) {
+                longTermTaskMapper.deleteTaskByCategoryIdList(categoryIdList);
+            }
+
+            // 4. 删除任务类（即使没有也要执行，可能有0个任务类的情况）
+            categoryTaskMapper.deleteCategoryTaskByGroupIdList(groupId);
+
+            // 5. 最后删除任务组（确保前面的操作都成功）
+            groupTaskMapper.deleteGroupTaskByGroupId(groupId);
+
+            return Result.success();
+        } catch (Exception e) {
+            log.error("删除任务组失败，groupId: {}", groupId, e);
+            throw new Exception("删除任务组失败");
+        }
     }
 
     @Override

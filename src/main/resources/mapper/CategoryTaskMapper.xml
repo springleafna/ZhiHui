@@ -37,11 +37,21 @@
     </select>
 
     <select id="batchSelectByGroupIds" resultMap="CategoryTaskResultMap">
-        SELECT * FROM tb_category_task WHERE group_id IN
-        <foreach item="groupId" collection="groupIds" open="(" separator="," close=")">
-            #{groupId}
-        </foreach>
-        AND deleted = 0
+        SELECT * FROM tb_category_task
+        <where>
+            <choose>
+                <when test="groupIds != null and !groupIds.isEmpty()">
+                    group_id IN
+                    <foreach item="groupId" collection="groupIds" open="(" separator="," close=")">
+                        #{groupId}
+                    </foreach>
+                </when>
+                <otherwise>
+                    1=0 <!-- 返回空结果 -->
+                </otherwise>
+            </choose>
+            AND deleted = 0
+        </where>
     </select>
 
     <select id="getCategoryIdList" resultType="java.lang.Integer">

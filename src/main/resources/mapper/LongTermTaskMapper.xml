@@ -73,11 +73,21 @@
     </update>
 
     <select id="batchSelectByCategoryIds" resultMap="dataMap">
-        SELECT * FROM tb_long_term_task WHERE category_id IN
-        <foreach collection="categoryIds" item="categoryId" open="(" separator="," close=")">
-            #{categoryId}
-        </foreach>
-        AND deleted = 0
+        SELECT * FROM tb_long_term_task
+        <where>
+            <choose>
+                <when test="categoryIds != null and !categoryIds.isEmpty()">
+                    category_id IN
+                    <foreach collection="categoryIds" item="categoryId" open="(" separator="," close=")">
+                        #{categoryId}
+                    </foreach>
+                </when>
+                <otherwise>
+                    1=0 <!-- 返回空结果 -->
+                </otherwise>
+            </choose>
+            AND deleted = 0
+        </where>
     </select>
 
 </mapper>

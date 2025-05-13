@@ -26,7 +26,7 @@ public class GroupTaskController {
      * 任务组删除
      */
     @DeleteMapping("/delete")
-    public Result<Void> deleteGroupTask(@RequestParam Integer groupId) {
+    public Result<Void> deleteGroupTask(@RequestParam Integer groupId) throws Exception {
         return groupTaskService.deleteGroupTask(groupId);
     }
 
