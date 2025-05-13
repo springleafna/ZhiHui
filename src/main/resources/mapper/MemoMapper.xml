@@ -13,8 +13,8 @@
         <result property="deleted" column="deleted" jdbcType="TINYINT"/>
         </resultMap>
     <insert id="insertMemo" parameterType="com.springleaf.zhihui.model.entity.Memo" useGeneratedKeys="true" keyProperty="memoId">
-        INSERT INTO tb_memo (user_id, title, content, color, pinned, create_time, update_time, deleted)
-        VALUES (#{userId}, #{title}, #{content}, #{color}, #{pinned}, NOW(), NOW(), 0)
+        INSERT INTO tb_memo (user_id, content, create_time, update_time, deleted)
+        VALUES (#{userId}, #{content}, NOW(), NOW(), 0)
     </insert>
 
     <delete id="deleteMemoById">
@@ -25,16 +25,20 @@
         UPDATE tb_memo SET title = #{title}, content = #{content}, color = #{color}, pinned = #{pinned}, update_time = NOW() WHERE memo_id = #{memoId}
     </update>
 
-    <select id="selectMemoById" resultType="com.springleaf.zhihui.model.entity.Memo">
+    <select id="selectMemoById" resultMap="memoResultMap">
         SELECT * FROM tb_memo WHERE memo_id = #{memoId} AND deleted = 0
     </select>
 
-    <select id="selectMemoByUserId" resultType="com.springleaf.zhihui.model.entity.Memo">
+    <select id="selectMemoByUserId" resultMap="memoResultMap">
         SELECT * FROM tb_memo WHERE user_id = #{userId} AND deleted = 0
     </select>
 
-    <select id="selectMemoByKeywords" resultType="com.springleaf.zhihui.model.entity.Memo">
+    <select id="selectMemoByKeywords" resultMap="memoResultMap">
             SELECT * FROM tb_memo WHERE title LIKE CONCAT('%', #{keywords}, '%') OR content LIKE CONCAT('%', #{keywords}, '%') AND deleted = 0
+    </select>
+
+    <select id="getMemoList" resultMap="memoResultMap">
+        SELECT * FROM tb_memo WHERE user_id = #{userId} AND deleted = 0 ORDER BY update_time DESC
     </select>
 
 </mapper>

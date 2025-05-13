@@ -1,30 +1,52 @@
 package com.springleaf.zhihui.controller;
 
 import com.springleaf.zhihui.common.Result;
+import com.springleaf.zhihui.model.dto.MemoDTO;
+import com.springleaf.zhihui.model.dto.MemoUpdateDTO;
 import com.springleaf.zhihui.model.entity.Memo;
+import com.springleaf.zhihui.model.vo.MemoVO;
 import com.springleaf.zhihui.service.MemoService;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/memo")
 public class MemoController {
-    @Autowired
+    @Resource
     private MemoService memoService;
 
-    @PostMapping("/insertMemo")
-    public Result<Void> insertMemo(@RequestBody Memo memo) {
-        return memoService.insertMemo(memo);
+    /**
+     * 新增便签
+     */
+    @PostMapping("/insert")
+    public Result<Void> insertMemo(@RequestBody MemoDTO memoDTO) {
+        return memoService.insertMemo(memoDTO);
     }
 
-    @DeleteMapping("/{memoId}")
-    public Result<Void> deleteMemo(@PathVariable("memoId") Integer memoId) {
+    /**
+     * 删除便签
+     */
+    @DeleteMapping("/delete")
+    public Result<Void> deleteMemo(@RequestParam("memoId") Integer memoId) {
         return memoService.deleteMemo(memoId);
     }
 
+    /**
+     * 更新便签
+     */
     @PutMapping
-    public Result<Memo> updateMemo(@RequestBody Memo memo) {
-        return memoService.updateMemo(memo);
+    public Result<Void> updateMemo(@RequestBody MemoUpdateDTO memoUpdateDTO) {
+        return memoService.updateMemo(memoUpdateDTO);
+    }
+
+    /**
+     * 获取用户的便签列表
+     */
+    @GetMapping("/list")
+    public Result<List<MemoVO>> getMemoList() {
+        return memoService.getMemoList();
     }
 
     @GetMapping("/{memoId}")

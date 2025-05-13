@@ -4,6 +4,8 @@ import com.springleaf.zhihui.model.entity.Memo;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
+import java.util.List;
+
 @Mapper
 public interface MemoMapper {
     int insertMemo(Memo memo);
@@ -17,4 +19,6 @@ public interface MemoMapper {
     Memo selectMemoByUserId(@Param("userId") int userId);
 
     Memo selectMemoByKeywords(@Param("keywords") String keywords);
+
+    List<Memo> getMemoList(Long userId);
 }
