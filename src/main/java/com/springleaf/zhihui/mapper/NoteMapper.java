@@ -28,6 +28,11 @@ public interface NoteMapper {
     List<Note> selectNoteListByUserIdAndNoteCategoryId(@Param("userId") Long userId, @Param("noteCategoryId") Long noteCategoryId);
 
     /**
+     * 获取没有分类的笔记列表
+     */
+    List<Note> selectNoteNoCategory(Long userId);
+
+    /**
      * 获取当前类别下的笔记数量
      */
     Integer countNoteByCategoryId(Long noteCategoryId);

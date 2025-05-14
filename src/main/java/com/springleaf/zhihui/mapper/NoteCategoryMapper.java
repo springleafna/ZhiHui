@@ -25,4 +25,9 @@ public interface NoteCategoryMapper {
 
     // 根据用户ID和分类名称查询分类（用于唯一性校验）
     NoteCategory selectByUserAndName(@Param("userId") Long userId, @Param("categoryName") String categoryName);
+
+    /**
+     * 根据id获取名称
+     */
+    String getNameById(Long noteCategoryId);
 }

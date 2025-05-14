@@ -38,6 +38,13 @@
         WHERE user_id = #{userId} AND category_name = #{categoryName} AND deleted = 0
     </select>
 
+    <select id="getNameById" resultType="java.lang.String">
+        SELECT category_name
+        FROM tb_note_category
+        WHERE note_category_id = #{noteCategoryId}
+        AND deleted = 0
+    </select>
+
     <update id="update" parameterType="com.springleaf.zhihui.model.entity.NoteCategory">
         UPDATE tb_note_category
         SET category_name = #{categoryName},

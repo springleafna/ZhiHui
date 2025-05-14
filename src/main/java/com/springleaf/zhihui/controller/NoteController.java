@@ -2,6 +2,7 @@ package com.springleaf.zhihui.controller;
 
 import com.springleaf.zhihui.common.Result;
 import com.springleaf.zhihui.model.entity.Note;
+import com.springleaf.zhihui.model.vo.NoteByCategoryVO;
 import com.springleaf.zhihui.service.NoteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -14,6 +15,30 @@ public class NoteController {
 
     @Autowired
     private NoteService noteService;
+
+    /**
+     * 获取某个分类下的所有笔记
+     */
+    @GetMapping("/listByCategory")
+    public Result<List<NoteByCategoryVO>> getNoteByCategory(@RequestParam Long noteCategoryId) {
+        return noteService.selectNoteListByUserIdAndNoteCategoryId(noteCategoryId);
+    }
+
+    /**
+     * 获取未分类笔记
+     */
+    @GetMapping("/listNoCategory")
+    public Result<List<NoteByCategoryVO>> getNoteNoCategory() {
+        return noteService.selectNoteListNoCategoryId();
+    }
+
+    /**
+     * 获取所有笔记列表
+     */
+    @GetMapping("/allNote")
+    public Result<List<NoteByCategoryVO>> getNoteAll() {
+        return noteService.selectNoteListAll();
+    }
 
     @PostMapping("/insertNote")
     public Result<Void> insertNote(@RequestBody Note note) {
@@ -40,8 +65,4 @@ public class NoteController {
         return noteService.selectNoteListByUserId(userId);
     }
 
-    @GetMapping("selectNoteListByUserIdAndNoteCategoryId/{userId}/{noteCategoryId}")
-    public Result<List<Note>> selectNoteListByUserIdAndNoteCategoryId(@PathVariable("userId") Long userId, @PathVariable("noteCategoryId") Long noteCategoryId) {
-        return noteService.selectNoteListByUserIdAndNoteCategoryId(userId, noteCategoryId);
-    }
 }

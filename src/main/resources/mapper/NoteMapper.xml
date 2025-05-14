@@ -26,19 +26,23 @@
         UPDATE tb_note SET user_id = #{userId}, note_category_id = #{noteCategoryId}, title = #{title}, content = #{content}, status = #{status}, top_flag = #{topFlag}, update_time = NOW() WHERE note_id = #{noteId}
     </update>
 
-    <select id="selectNoteByNoteId" resultType="com.springleaf.zhihui.model.entity.Note">
+    <select id="selectNoteByNoteId" resultMap="NoteResultMap">
         SELECT * FROM tb_note WHERE note_id = #{noteId} AND deleted = 0 AND status = 1
     </select>
 
-    <select id="selectNoteListByUserId" resultType="com.springleaf.zhihui.model.entity.Note">
+    <select id="selectNoteListByUserId" resultMap="NoteResultMap">
         SELECT * FROM tb_note WHERE user_id = #{userId} AND deleted = 0 AND status = 1
     </select>
 
-    <select id="selectNoteListByUserIdAndNoteCategoryId" resultType="com.springleaf.zhihui.model.entity.Note">
+    <select id="selectNoteListByUserIdAndNoteCategoryId" resultMap="NoteResultMap">
         SELECT * FROM tb_note WHERE user_id = #{userId} AND note_category_id = #{noteCategoryId} AND deleted = 0 AND status = 1
     </select>
 
-    <select id="countNoteByCategoryId" resultType="java.lang.Integer">
+    <select id="countNoteByCategoryId" resultMap="NoteResultMap">
         SELECT COUNT(*) FROM tb_note WHERE note_category_id = #{noteCategoryId} AND deleted = 0 AND status = 1
+    </select>
+
+    <select id="selectNoteNoCategory" resultMap="NoteResultMap">
+        SELECT * FROM tb_note WHERE user_id = #{userId} AND note_category_id IS NULL AND deleted = 0 AND status = 1
     </select>
 </mapper>
