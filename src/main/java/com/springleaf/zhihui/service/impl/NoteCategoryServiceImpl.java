@@ -1,45 +1,49 @@
 package com.springleaf.zhihui.service.impl;
 
+import cn.hutool.core.collection.CollectionUtil;
 import com.springleaf.zhihui.common.Result;
+import com.springleaf.zhihui.mapper.NoteMapper;
+import com.springleaf.zhihui.model.dto.NoteCategoryDTO;
+import com.springleaf.zhihui.model.dto.NoteCategoryUpdateDTO;
+import com.springleaf.zhihui.model.entity.Note;
 import com.springleaf.zhihui.model.entity.NoteCategory;
 import com.springleaf.zhihui.mapper.NoteCategoryMapper;
+import com.springleaf.zhihui.model.vo.NoteCategoryVO;
 import com.springleaf.zhihui.service.NoteCategoryService;
+import com.springleaf.zhihui.utils.ThreadLocalUtil;
+import jakarta.annotation.Resource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
-
-
-/**
- * @autor:CWJ
- * @time:2025/5/6
- **/
-
 
 
 @Service
 public class NoteCategoryServiceImpl implements NoteCategoryService {
 
-    @Autowired
+    @Resource
     private NoteCategoryMapper categoryMapper;
+    @Resource
+    private NoteMapper noteMapper;
 
     @Override
-    public Result<NoteCategory> createCategory(NoteCategory category) {
-        // 检查分类名称是否重复
-        NoteCategory existing = categoryMapper.selectByUserAndName(category.getUserId(), category.getCategoryName());
-        if (existing != null) {
-            return Result.error("该分类名称已存在");
+    public Result<Void> createCategory(NoteCategoryDTO categoryDTO) {
+        Long userId = ThreadLocalUtil.get();
+        if (userId == null) {
+            return Result.error("用户Id不能为空！");
         }
 
-        // 设置默认时间和删除标记
-        category.setCreateTime(LocalDateTime.now());
-        category.setUpdateTime(LocalDateTime.now());
-        category.setDeleted(0);
+        NoteCategory noteCategory = new NoteCategory();
 
-        int result = categoryMapper.insert(category);
+        noteCategory.setCategoryName(categoryDTO.getCategoryName());
+        noteCategory.setUserId(userId);
+
+        int result = categoryMapper.insert(noteCategory);
         if (result > 0) {
-            return Result.success(category);
+            return Result.success();
         }
         return Result.error("创建分类失败");
     }
@@ -54,31 +58,43 @@ public class NoteCategoryServiceImpl implements NoteCategoryService {
     }
 
     @Override
-    public Result<List<NoteCategory>> getCategoriesByUser(Long userId) {
+    public Result<List<NoteCategoryVO>> getCategoriesByUser() {
+        Long userId = ThreadLocalUtil.get();
+        if (userId == null) {
+            return Result.error("用户Id不能为空！");
+        }
         List<NoteCategory> categories = categoryMapper.selectByUserId(userId);
-        return Result.success(categories);
+        if (CollectionUtil.isEmpty(categories)) {
+            return Result.success(Collections.emptyList());
+        }
+        List<NoteCategoryVO> categoryVOList = new ArrayList<>();
+        for (NoteCategory n : categories) {
+            NoteCategoryVO noteCategoryVO = new NoteCategoryVO();
+            noteCategoryVO.setNoteCategoryId(n.getNoteCategoryId());
+            noteCategoryVO.setCategoryName(n.getCategoryName());
+            noteCategoryVO.setNoteNum(noteMapper.countNoteByCategoryId(n.getNoteCategoryId()));
+
+            categoryVOList.add(noteCategoryVO);
+        }
+        return Result.success(categoryVOList);
     }
 
     @Override
-    public Result<NoteCategory> updateCategory(NoteCategory category) {
-        NoteCategory existing = categoryMapper.selectById(category.getNoteCategoryId());
+    public Result<Void> updateCategory(NoteCategoryUpdateDTO categoryUpdateDTO) {
+        NoteCategory existing = categoryMapper.selectById(categoryUpdateDTO.getNoteCategoryId());
         if (existing == null || existing.getDeleted() == 1) {
             return Result.error("分类不存在或已被删除");
         }
-
-        // 检查新名称是否与其他分类冲突
-        if (!existing.getCategoryName().equals(category.getCategoryName())) {
-            NoteCategory conflict = categoryMapper.selectByUserAndName(existing.getUserId(), category.getCategoryName());
-            if (conflict != null) {
-                return Result.error("该分类名称已存在");
-            }
+        if (categoryUpdateDTO.getCategoryName() == null || categoryUpdateDTO.getCategoryName().isEmpty()) {
+            return Result.error("分类名称不能为空！");
         }
 
-        // 更新时间
-        category.setUpdateTime(LocalDateTime.now());
-        int result = categoryMapper.update(category);
+        NoteCategory noteCategory = new NoteCategory();
+        noteCategory.setNoteCategoryId(categoryUpdateDTO.getNoteCategoryId());
+        noteCategory.setCategoryName(categoryUpdateDTO.getCategoryName());
+        int result = categoryMapper.update(noteCategory);
         if (result > 0) {
-            return Result.success(categoryMapper.selectById(category.getNoteCategoryId()));
+            return Result.success();
         }
         return Result.error("更新分类失败");
     }

@@ -26,4 +26,9 @@ public interface NoteMapper {
 
     //查询笔记列表，通过userId和noteCategoryId
     List<Note> selectNoteListByUserIdAndNoteCategoryId(@Param("userId") Long userId, @Param("noteCategoryId") Long noteCategoryId);
+
+    /**
+     * 获取当前类别下的笔记数量
+     */
+    Integer countNoteByCategoryId(Long noteCategoryId);
 }

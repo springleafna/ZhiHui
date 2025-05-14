@@ -11,45 +11,37 @@
         <result column="deleted" property="deleted" jdbcType="TINYINT"/>
     </resultMap>
 
-    <sql id="Base_Column_List">
-        note_category_id, user_id, category_name, default_flag, create_time, update_time, deleted
-    </sql>
-
     <insert id="insert" parameterType="com.springleaf.zhihui.model.entity.NoteCategory" useGeneratedKeys="true" keyProperty="noteCategoryId">
         INSERT INTO tb_note_category (
             user_id, category_name, default_flag, create_time, update_time, deleted
         )
         VALUES (
-                   #{userId}, #{categoryName}, #{defaultFlag}, #{createTime}, #{updateTime}, #{deleted}
+                   #{userId}, #{categoryName}, 0, NOW(), NOW(), 0
                )
     </insert>
 
     <select id="selectById" resultMap="BaseResultMap">
-        SELECT <include refid="Base_Column_List"/>
+        SELECT *
         FROM tb_note_category
         WHERE note_category_id = #{categoryId} AND deleted = 0
     </select>
 
     <select id="selectByUserId" resultMap="BaseResultMap">
-        SELECT <include refid="Base_Column_List"/>
+        SELECT *
         FROM tb_note_category
         WHERE user_id = #{userId} AND deleted = 0
     </select>
 
     <select id="selectByUserAndName" resultMap="BaseResultMap">
-        SELECT <include refid="Base_Column_List"/>
+        SELECT *
         FROM tb_note_category
         WHERE user_id = #{userId} AND category_name = #{categoryName} AND deleted = 0
     </select>
 
     <update id="update" parameterType="com.springleaf.zhihui.model.entity.NoteCategory">
         UPDATE tb_note_category
-        <set>
-            <if test="categoryName != null">category_name = #{categoryName},</if>
-            <if test="defaultFlag != null">default_flag = #{defaultFlag},</if>
-            <if test="updateTime != null">update_time = #{updateTime},</if>
-            <if test="deleted != null">deleted = #{deleted},</if>
-        </set>
+        SET category_name = #{categoryName},
+            update_time = NOW()
         WHERE note_category_id = #{noteCategoryId}
     </update>
 

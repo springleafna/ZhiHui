@@ -37,4 +37,8 @@
     <select id="selectNoteListByUserIdAndNoteCategoryId" resultType="com.springleaf.zhihui.model.entity.Note">
         SELECT * FROM tb_note WHERE user_id = #{userId} AND note_category_id = #{noteCategoryId} AND deleted = 0 AND status = 1
     </select>
+
+    <select id="countNoteByCategoryId" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM tb_note WHERE note_category_id = #{noteCategoryId} AND deleted = 0 AND status = 1
+    </select>
 </mapper>
