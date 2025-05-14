@@ -14,8 +14,8 @@
         <result property="deleted" column="deleted" jdbcType="TINYINT"/>
     </resultMap>
     <insert id="insertNote" parameterType="com.springleaf.zhihui.model.entity.Note" useGeneratedKeys="true" keyProperty="noteId">
-        INSERT INTO tb_note (user_id, note_category_id, title, content, status, top_flag, create_time, update_time, deleted)
-        VALUES (#{userId}, #{noteCategoryId}, #{title}, #{content}, #{status}, #{topFlag}, NOW(), NOW(), #{deleted})
+        INSERT INTO tb_note (user_id, note_category_id, title, content, status,  create_time, update_time, deleted)
+        VALUES (#{userId}, #{noteCategoryId}, #{title}, #{content}, 1,  NOW(), NOW(), 0)
     </insert>
 
     <delete id="deleteNote">
@@ -24,6 +24,20 @@
 
     <update id="updateNote">
         UPDATE tb_note SET user_id = #{userId}, note_category_id = #{noteCategoryId}, title = #{title}, content = #{content}, status = #{status}, top_flag = #{topFlag}, update_time = NOW() WHERE note_id = #{noteId}
+    </update>
+
+    <update id="updateNoteNotCategory">
+        <if test="noteIdList != null and noteIdList.size() > 0">
+            UPDATE tb_note SET note_category_id = NULL
+            WHERE note_id IN
+            <foreach collection="noteIdList" item="noteId" open="(" close=")" separator=",">
+                #{noteId}
+            </foreach>
+        </if>
+    </update>
+
+    <update id="updateNoteNotCategoryByUserIdAndCategoryId">
+        UPDATE tb_note SET note_category_id = NULL WHERE user_id = #{userId} AND note_category_id = #{categoryId}
     </update>
 
     <select id="selectNoteByNoteId" resultMap="NoteResultMap">

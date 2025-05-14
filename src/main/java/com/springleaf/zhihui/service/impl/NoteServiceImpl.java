@@ -3,8 +3,10 @@ package com.springleaf.zhihui.service.impl;
 import com.springleaf.zhihui.common.Result;
 import com.springleaf.zhihui.mapper.NoteCategoryMapper;
 import com.springleaf.zhihui.mapper.NoteMapper;
+import com.springleaf.zhihui.model.dto.NoteDTO;
 import com.springleaf.zhihui.model.entity.Note;
-import com.springleaf.zhihui.model.vo.NoteByCategoryVO;
+import com.springleaf.zhihui.model.vo.note.NoteByCategoryVO;
+import com.springleaf.zhihui.model.vo.note.NoteVO;
 import com.springleaf.zhihui.service.NoteService;
 import com.springleaf.zhihui.utils.ThreadLocalUtil;
 import jakarta.annotation.Resource;
@@ -26,9 +28,23 @@ public class NoteServiceImpl implements NoteService {
     private NoteCategoryMapper noteCategoryMapper;
 
     @Override
-    public Result<Void> insertNote(Note note) {
-        noteMapper.insertNote(note);
-        return Result.success();
+    public Result<Void> insertNote(NoteDTO noteDTO) {
+        Long userId = ThreadLocalUtil.get();
+        if (userId == null) {
+            return Result.error("用户Id不能为空！");
+        }
+        if (noteDTO.getTitle() == null || noteDTO.getTitle().isEmpty()) {
+            return Result.error("笔记标题不能为空！");
+        }
+        Note note = new Note();
+        note.setTitle(noteDTO.getTitle());
+        note.setContent(noteDTO.getContent());
+        note.setUserId(userId);
+        note.setNoteCategoryId(noteDTO.getNoteCategoryId());
+        if (noteMapper.insertNote(note) > 0) {
+            return Result.success();
+        }
+        return Result.error("新增文章失败！");
     }
 
     @Override
@@ -52,12 +68,18 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
-    public Result<Note> selectNoteByNoteId(Long noteId) {
+    public Result<NoteVO> selectNoteByNoteId(Long noteId) {
         Note note = noteMapper.selectNoteByNoteId(noteId);
         if (note == null) {
             return Result.error("找不到该笔记");
         }
-        return Result.success(note);
+        NoteVO noteVO = new NoteVO();
+        noteVO.setTitle(note.getTitle());
+        noteVO.setUpdateTime(note.getUpdateTime());
+        noteVO.setContent(note.getContent());
+        noteVO.setNoteId(note.getNoteId());
+
+        return Result.success(noteVO);
     }
 
     @Override

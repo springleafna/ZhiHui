@@ -36,4 +36,8 @@ public interface NoteMapper {
      * 获取当前类别下的笔记数量
      */
     Integer countNoteByCategoryId(Long noteCategoryId);
+
+    void updateNoteNotCategory(List<Long> noteIdList);
+
+    int updateNoteNotCategoryByUserIdAndCategoryId(Long userId, Long categoryId);
 }

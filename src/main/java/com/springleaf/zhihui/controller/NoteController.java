@@ -1,8 +1,10 @@
 package com.springleaf.zhihui.controller;
 
 import com.springleaf.zhihui.common.Result;
+import com.springleaf.zhihui.model.dto.NoteDTO;
 import com.springleaf.zhihui.model.entity.Note;
-import com.springleaf.zhihui.model.vo.NoteByCategoryVO;
+import com.springleaf.zhihui.model.vo.note.NoteByCategoryVO;
+import com.springleaf.zhihui.model.vo.note.NoteVO;
 import com.springleaf.zhihui.service.NoteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -40,13 +42,19 @@ public class NoteController {
         return noteService.selectNoteListAll();
     }
 
+    /**
+     * 添加笔记
+     */
     @PostMapping("/insertNote")
-    public Result<Void> insertNote(@RequestBody Note note) {
-        return noteService.insertNote(note);
+    public Result<Void> insertNote(@RequestBody NoteDTO noteDTO) {
+        return noteService.insertNote(noteDTO);
     }
 
-    @DeleteMapping("/deleteNote/{noteId}")
-    public Result<Void> deleteNote(@PathVariable("noteId") Long noteId) {
+    /**
+     * 删除笔记
+     */
+    @DeleteMapping("/deleteNote")
+    public Result<Void> deleteNote(@RequestParam Long noteId) {
         return noteService.deleteNote(noteId);
     }
 
@@ -55,8 +63,8 @@ public class NoteController {
         return noteService.updateNote(note);
     }
 
-    @GetMapping("selectNote/{noteId}")
-    public Result<Note> selectNoteByNoteId(@PathVariable("noteId") Long noteId) {
+    @GetMapping("/selectNote")
+    public Result<NoteVO> selectNoteByNoteId(@RequestParam Long noteId) {
         return noteService.selectNoteByNoteId(noteId);
     }
 

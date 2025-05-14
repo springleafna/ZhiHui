@@ -5,22 +5,24 @@ import com.springleaf.zhihui.common.Result;
 import com.springleaf.zhihui.mapper.NoteMapper;
 import com.springleaf.zhihui.model.dto.NoteCategoryDTO;
 import com.springleaf.zhihui.model.dto.NoteCategoryUpdateDTO;
-import com.springleaf.zhihui.model.entity.Note;
 import com.springleaf.zhihui.model.entity.NoteCategory;
 import com.springleaf.zhihui.mapper.NoteCategoryMapper;
-import com.springleaf.zhihui.model.vo.NoteCategoryVO;
+import com.springleaf.zhihui.model.vo.note.NoteCategoryAddVO;
+import com.springleaf.zhihui.model.vo.note.NoteCategoryVO;
 import com.springleaf.zhihui.service.NoteCategoryService;
 import com.springleaf.zhihui.utils.ThreadLocalUtil;
 import jakarta.annotation.Resource;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 
+@Slf4j
 @Service
 public class NoteCategoryServiceImpl implements NoteCategoryService {
 
@@ -99,17 +101,58 @@ public class NoteCategoryServiceImpl implements NoteCategoryService {
         return Result.error("更新分类失败");
     }
 
+    @Transactional
     @Override
     public Result<Void> deleteCategory(Long categoryId) {
-        NoteCategory category = categoryMapper.selectById(categoryId);
-        if (category == null || category.getDeleted() == 1) {
-            return Result.error("分类不存在或已被删除");
+        Long userId = ThreadLocalUtil.get();
+        if (userId == null) {
+            return Result.error("用户Id不能为空！");
         }
 
-        int result = categoryMapper.deleteById(categoryId);
-        if (result > 0) {
+        try {
+            NoteCategory category = categoryMapper.selectById(categoryId);
+            if (category == null || category.getDeleted() == 1) {
+                return Result.error("分类不存在或已被删除");
+            }
+
+            // 更新该笔记分类下的所有笔记的分类为null
+            int noteCount = noteMapper.updateNoteNotCategoryByUserIdAndCategoryId(userId, categoryId);
+            log.info("更新了 {} 条笔记的分类为null", noteCount);
+
+            // 删除该分类
+            categoryMapper.deleteById(categoryId);
+
             return Result.success();
+        } catch (Exception e) {
+            log.error("删除笔记分类时发生异常: {}", e.getMessage());
+            return Result.error("删除笔记分类失败");
         }
-        return Result.error("删除分类失败");
     }
+
+
+    @Override
+    public Result<List<NoteCategoryAddVO>> getAllNoteCategory() {
+        Long userId = ThreadLocalUtil.get();
+        if (userId == null) {
+            return Result.error("用户Id不能为空！");
+        }
+
+        List<NoteCategory> categories = categoryMapper.selectByUserId(userId);
+        log.info("执行获取用户id：{} 的所有笔记分类：{}", userId, categories);
+        if (CollectionUtil.isEmpty(categories)) {
+            return Result.success(Collections.emptyList());
+        }
+
+        List<NoteCategoryAddVO> categoryAddVOList = categories.stream()
+                .map(n -> {
+                    NoteCategoryAddVO vo = new NoteCategoryAddVO();
+                    vo.setNoteCategoryId(n.getNoteCategoryId());
+                    vo.setCategoryName(n.getCategoryName());
+                    return vo;
+                })
+                .collect(Collectors.toList());
+
+        return Result.success(categoryAddVOList);
+    }
+
 }

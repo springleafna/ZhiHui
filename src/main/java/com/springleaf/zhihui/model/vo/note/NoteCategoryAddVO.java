@@ -1,4 +1,4 @@
-package com.springleaf.zhihui.model.vo;
+package com.springleaf.zhihui.model.vo.note;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class NoteCategoryVO {
+public class NoteCategoryAddVO {
 
     /**
      * 分类ID
@@ -18,10 +18,4 @@ public class NoteCategoryVO {
      * 分类名称
      */
     private String categoryName;
-
-    /**
-     * 该类别下的笔记数量
-     */
-    private Integer noteNum;
-
 }

@@ -5,7 +5,8 @@ import com.springleaf.zhihui.common.Result;
 import com.springleaf.zhihui.model.dto.NoteCategoryDTO;
 import com.springleaf.zhihui.model.dto.NoteCategoryUpdateDTO;
 import com.springleaf.zhihui.model.entity.NoteCategory;
-import com.springleaf.zhihui.model.vo.NoteCategoryVO;
+import com.springleaf.zhihui.model.vo.note.NoteCategoryAddVO;
+import com.springleaf.zhihui.model.vo.note.NoteCategoryVO;
 import com.springleaf.zhihui.service.NoteCategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -43,13 +44,25 @@ public class NoteCategoryController {
         return categoryService.updateCategory(categoryUpdateDTO);
     }
 
+    /**
+     * 新增笔记时获取所有笔记类
+     */
+    @GetMapping("/allCategory")
+    public Result<List<NoteCategoryAddVO>> getAllCategory() {
+        return categoryService.getAllNoteCategory();
+    }
+
+    /**
+     * 删除笔记分类
+     */
+    @DeleteMapping("/delete")
+    public Result<Void> deleteCategory(@RequestParam Long categoryId) {
+        return categoryService.deleteCategory(categoryId);
+    }
+
     @GetMapping("/{categoryId}")
     public Result<NoteCategory> getCategoryById(@PathVariable Long categoryId) {
         return categoryService.getCategoryById(categoryId);
     }
 
-    @DeleteMapping("/{categoryId}")
-    public Result<Void> deleteCategory(@PathVariable Long categoryId) {
-        return categoryService.deleteCategory(categoryId);
-    }
 }

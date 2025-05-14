@@ -4,7 +4,8 @@ import com.springleaf.zhihui.common.Result;
 import com.springleaf.zhihui.model.dto.NoteCategoryDTO;
 import com.springleaf.zhihui.model.dto.NoteCategoryUpdateDTO;
 import com.springleaf.zhihui.model.entity.NoteCategory;
-import com.springleaf.zhihui.model.vo.NoteCategoryVO;
+import com.springleaf.zhihui.model.vo.note.NoteCategoryAddVO;
+import com.springleaf.zhihui.model.vo.note.NoteCategoryVO;
 
 import java.util.List;
 
@@ -14,4 +15,5 @@ public interface NoteCategoryService {
     Result<List<NoteCategoryVO>> getCategoriesByUser();
     Result<Void> updateCategory(NoteCategoryUpdateDTO categoryUpdateDTO);
     Result<Void> deleteCategory(Long categoryId);
+    Result<List<NoteCategoryAddVO>> getAllNoteCategory();
 }
