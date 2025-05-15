@@ -49,4 +49,9 @@ public interface LongTermTaskService {
      * 将某条长期任务设置为完成/未完成
      */
     Result<Void> updateLongTermTaskCompleted(Integer longTermTaskId, Integer completed);
+
+    /**
+     * 获取用户所有未完成长期任务数
+     */
+    Result<Integer> countAllLongTermTask();
 }

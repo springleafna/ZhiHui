@@ -41,4 +41,8 @@
         SELECT * FROM tb_memo WHERE user_id = #{userId} AND deleted = 0 ORDER BY update_time DESC
     </select>
 
+    <select id="countMemoByUserId" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM tb_memo WHERE user_id = #{userId} AND deleted = 0
+    </select>
+
 </mapper>

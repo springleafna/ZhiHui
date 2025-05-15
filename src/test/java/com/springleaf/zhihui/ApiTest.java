@@ -1,5 +1,6 @@
 package com.springleaf.zhihui;
 
+import com.springleaf.zhihui.mapper.DailyTaskMapper;
 import com.springleaf.zhihui.mapper.GroupTaskMapper;
 import com.springleaf.zhihui.model.entity.GroupTask;
 import com.springleaf.zhihui.service.LongTermTaskService;
@@ -12,6 +13,9 @@ import org.redisson.api.RedissonClient;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.util.DigestUtils;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -25,9 +29,21 @@ public class ApiTest {
     private LongTermTaskService longTermTaskService;
     @Resource
     private GroupTaskMapper groupTaskMapper;
+    @Resource
+    private DailyTaskMapper dailyTaskMapper;
     @Test
     public void test(){
-        List<GroupTask> groupTasks = groupTaskMapper.listGroupTask(1l);
-        System.out.println(groupTasks);
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        String todayStr = sdf.format(new Date());
+        Date today;
+        try {
+            today = sdf.parse(todayStr); // 解析后时间部分为 00:00:00
+        } catch (ParseException e) {
+            throw new RuntimeException("日期解析失败", e);
+        }
+
+
+        Integer i = dailyTaskMapper.countDailyTask(1l, today);
+        System.out.println("today Task:" + i);
     }
 }

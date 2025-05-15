@@ -49,6 +49,15 @@ public class MemoController {
         return memoService.getMemoList();
     }
 
+    /**
+     * 获取用户便签数
+     */
+    @GetMapping("/count")
+    public Result<Integer> countMemoByUserId() {
+        return memoService.countMemoByUserId();
+    }
+
+
     @GetMapping("/{memoId}")
     public Result<Memo> selectMemoById(@PathVariable("memoId") Integer memoId) {
         return memoService.selectMemoById(memoId);

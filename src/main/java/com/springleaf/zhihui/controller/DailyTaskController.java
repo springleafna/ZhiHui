@@ -60,5 +60,14 @@ public class DailyTaskController {
     public Result<Void> updateDailyTaskById(@RequestBody DailyTaskUpdateDTO dailyTaskUpdateDTO) {
         return dailyTaskService.updateDailyTaskById(dailyTaskUpdateDTO);
     }
+
+    /**
+     * 查询用户今日任务数量
+     */
+    @GetMapping("/count")
+    public Result<Integer> countDailyTaskByUserId() {
+        return dailyTaskService.countDailyTaskByUserId();
+    }
+
 }
 

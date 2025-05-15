@@ -74,4 +74,12 @@ public class LongTermTaskController {
     public Result<Void> updateLongTermTaskCompleted(@RequestParam Integer longTermTaskId, @RequestParam Integer completed) {
         return longTermTaskService.updateLongTermTaskCompleted(longTermTaskId, completed);
     }
+
+    /**
+     * 获取用户所有未完成长期任务数
+     */
+    @GetMapping("/countAll")
+    public Result<Integer> countAllLongTermTask() {
+        return longTermTaskService.countAllLongTermTask();
+    }
 }

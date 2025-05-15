@@ -22,4 +22,9 @@ public interface MemoService {
     Result<Memo> selectMemoByKeywords(String keywords);
 
     Result<List<MemoVO>> getMemoList();
+
+    /**
+     * 获取用户便签数
+     */
+    Result<Integer> countMemoByUserId();
 }

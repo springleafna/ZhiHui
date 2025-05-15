@@ -10,10 +10,13 @@ import com.springleaf.zhihui.mapper.DailyTaskMapper;
 import com.springleaf.zhihui.service.DailyTaskService;
 import com.springleaf.zhihui.utils.ThreadLocalUtil;
 import jakarta.annotation.Resource;
+import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -127,5 +130,27 @@ public class DailyTaskServiceImpl implements DailyTaskService {
             return Result.error("更新每日任务失败: " + e.getMessage());
         }
     }
+
+    @Override
+    public Result<Integer> countDailyTaskByUserId() {
+        Long userId = ThreadLocalUtil.get();
+        if (userId == null) {
+            return Result.error("用户Id不能为空！");
+        }
+
+        // 获取今日时间
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        String todayStr = sdf.format(new Date());
+        Date today;
+        try {
+            today = sdf.parse(todayStr);
+        } catch (ParseException e) {
+            throw new RuntimeException("日期解析失败", e);
+        }
+
+        Integer count = dailyTaskMapper.countDailyTask(userId, today);
+        return Result.success(count);
+    }
+
 
 }

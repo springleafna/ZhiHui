@@ -116,4 +116,15 @@ public class MemoServiceImpl implements MemoService {
         }
         return Result.success(memoVOList);
     }
+
+    @Override
+    public Result<Integer> countMemoByUserId() {
+        Long userId = ThreadLocalUtil.get();
+        if (userId == null) {
+            return Result.error("用户Id不能为空！");
+        }
+        Integer count = memoMapper.countMemoByUserId(userId);
+        return Result.success(count);
+    }
+
 }

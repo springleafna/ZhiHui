@@ -92,4 +92,17 @@
         AND deleted = 0
     </select>
 
+    <select id="countDailyTaskByUserId" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM tb_daily_task
+        WHERE user_id = #{userId}
+        AND deleted = 0
+    </select>
+
+    <select id="countDailyTask" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM tb_daily_task
+        WHERE user_id = #{userId}
+        AND task_date = #{taskDate}
+        AND deleted = 0
+    </select>
+
 </mapper>

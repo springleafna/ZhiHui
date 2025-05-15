@@ -187,6 +187,17 @@ public class LongTermTaskServiceImpl implements LongTermTaskService {
         return Result.success();
     }
 
+    @Override
+    public Result<Integer> countAllLongTermTask() {
+        Long userId = ThreadLocalUtil.get();
+        if (userId == null) {
+            return Result.error("用户ID不能为空！");
+        }
+
+        Integer count = longTermTaskMapper.countAllLongTermTask(userId);
+        return Result.success(count);
+    }
+
     // 将LongTermTask集合转换为VO集合
     private List<LongTermTaskVO> convertToTaskVOs(List<LongTermTask> source) {
         List<LongTermTaskVO> target = new ArrayList<>(source.size());

@@ -21,8 +21,7 @@ public interface DailyTaskMapper {
     List<DailyTask> listDailyTaskNotCompleted(@Param("userId") Long userId, @Param("taskDate") Date taskDate);
 
     /**
-            * 新增每日任务
-     * @param dailyTask 每日任务实体
+     * 新增每日任务
      */
     int saveDailyTask(DailyTask dailyTask);
 
@@ -45,4 +44,14 @@ public interface DailyTaskMapper {
      * 根据每日任务id查询每日任务
      */
     DailyTask getDailyTaskById(Integer dailyTaskId);
+
+    /**
+     * 根据用户id查询每日任务数量
+     */
+    Integer countDailyTaskByUserId(Long userId);
+
+    /**
+     * 获取用户某天的每日任务数量
+     */
+    Integer countDailyTask(Long userId, Date taskDate);
 }

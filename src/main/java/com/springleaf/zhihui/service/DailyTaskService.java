@@ -32,4 +32,10 @@ public interface DailyTaskService {
      * 修改每日任务信息
      */
     Result<Void> updateDailyTaskById(DailyTaskUpdateDTO dailyTaskUpdateDTO);
+
+    /**
+     * 根据用户ID查询每日任务数量
+     */
+    Result<Integer> countDailyTaskByUserId();
+
 }

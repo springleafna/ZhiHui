@@ -90,4 +90,8 @@
         </where>
     </select>
 
+    <select id="countAllLongTermTask" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM tb_long_term_task WHERE deleted = 0 AND completed = 0
+    </select>
+
 </mapper>

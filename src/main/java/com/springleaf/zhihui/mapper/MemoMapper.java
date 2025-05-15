@@ -21,4 +21,6 @@ public interface MemoMapper {
     Memo selectMemoByKeywords(@Param("keywords") String keywords);
 
     List<Memo> getMemoList(Long userId);
+
+    Integer countMemoByUserId(Long userId);
 }
