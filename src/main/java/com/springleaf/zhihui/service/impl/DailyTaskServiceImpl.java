@@ -1,11 +1,11 @@
 package com.springleaf.zhihui.service.impl;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.model.dto.DailyTaskDTO;
-import com.springleaf.zhihui.model.dto.DailyTaskUpdateDTO;
+import com.springleaf.zhihui.model.dto.dailyTask.DailyTaskDTO;
+import com.springleaf.zhihui.model.dto.dailyTask.DailyTaskUpdateDTO;
 import com.springleaf.zhihui.model.entity.DailyTask;
-import com.springleaf.zhihui.model.vo.DailyTaskListVO;
-import com.springleaf.zhihui.model.vo.DailyTaskVO;
+import com.springleaf.zhihui.model.vo.dailyTask.DailyTaskListVO;
+import com.springleaf.zhihui.model.vo.dailyTask.DailyTaskVO;
 import com.springleaf.zhihui.mapper.DailyTaskMapper;
 import com.springleaf.zhihui.service.DailyTaskService;
 import com.springleaf.zhihui.utils.ThreadLocalUtil;

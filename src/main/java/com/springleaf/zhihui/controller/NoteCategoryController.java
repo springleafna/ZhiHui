@@ -2,8 +2,8 @@
 package com.springleaf.zhihui.controller;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.model.dto.NoteCategoryDTO;
-import com.springleaf.zhihui.model.dto.NoteCategoryUpdateDTO;
+import com.springleaf.zhihui.model.dto.note.NoteCategoryDTO;
+import com.springleaf.zhihui.model.dto.note.NoteCategoryUpdateDTO;
 import com.springleaf.zhihui.model.entity.NoteCategory;
 import com.springleaf.zhihui.model.vo.note.NoteCategoryAddVO;
 import com.springleaf.zhihui.model.vo.note.NoteCategoryVO;

@@ -1,10 +1,10 @@
 package com.springleaf.zhihui.service;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.model.dto.MemoDTO;
-import com.springleaf.zhihui.model.dto.MemoUpdateDTO;
+import com.springleaf.zhihui.model.dto.memo.MemoDTO;
+import com.springleaf.zhihui.model.dto.memo.MemoUpdateDTO;
 import com.springleaf.zhihui.model.entity.Memo;
-import com.springleaf.zhihui.model.vo.MemoVO;
+import com.springleaf.zhihui.model.vo.memo.MemoVO;
 
 import java.util.List;
 

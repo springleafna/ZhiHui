@@ -1,7 +1,8 @@
 package com.springleaf.zhihui.service;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.model.dto.NoteDTO;
+import com.springleaf.zhihui.model.dto.note.NoteDTO;
+import com.springleaf.zhihui.model.dto.note.NoteUpdateDTO;
 import com.springleaf.zhihui.model.entity.Note;
 import com.springleaf.zhihui.model.vo.note.NoteByCategoryVO;
 import com.springleaf.zhihui.model.vo.note.NoteVO;
@@ -14,7 +15,7 @@ public interface NoteService {
 
     Result<Void> deleteNote(Long noteId);
 
-    Result<Void> updateNote(Note note);
+    Result<Void> updateNote(NoteUpdateDTO noteUpdateDTO);
 
     Result<NoteVO> selectNoteByNoteId(Long noteId);
 

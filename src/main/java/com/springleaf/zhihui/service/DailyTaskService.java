@@ -1,9 +1,9 @@
 package com.springleaf.zhihui.service;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.model.dto.DailyTaskDTO;
-import com.springleaf.zhihui.model.dto.DailyTaskUpdateDTO;
-import com.springleaf.zhihui.model.vo.DailyTaskListVO;
+import com.springleaf.zhihui.model.dto.dailyTask.DailyTaskDTO;
+import com.springleaf.zhihui.model.dto.dailyTask.DailyTaskUpdateDTO;
+import com.springleaf.zhihui.model.vo.dailyTask.DailyTaskListVO;
 
 import java.util.Date;
 

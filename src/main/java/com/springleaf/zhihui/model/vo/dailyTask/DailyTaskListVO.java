@@ -1,4 +1,4 @@
-package com.springleaf.zhihui.model.vo;
+package com.springleaf.zhihui.model.vo.dailyTask;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

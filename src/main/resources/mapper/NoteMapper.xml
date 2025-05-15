@@ -23,7 +23,7 @@
     </delete>
 
     <update id="updateNote">
-        UPDATE tb_note SET user_id = #{userId}, note_category_id = #{noteCategoryId}, title = #{title}, content = #{content}, status = #{status}, top_flag = #{topFlag}, update_time = NOW() WHERE note_id = #{noteId}
+        UPDATE tb_note SET title = #{title}, content = #{content}, update_time = NOW() WHERE note_id = #{noteId}
     </update>
 
     <update id="updateNoteNotCategory">

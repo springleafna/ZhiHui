@@ -3,7 +3,8 @@ package com.springleaf.zhihui.service.impl;
 import com.springleaf.zhihui.common.Result;
 import com.springleaf.zhihui.mapper.NoteCategoryMapper;
 import com.springleaf.zhihui.mapper.NoteMapper;
-import com.springleaf.zhihui.model.dto.NoteDTO;
+import com.springleaf.zhihui.model.dto.note.NoteDTO;
+import com.springleaf.zhihui.model.dto.note.NoteUpdateDTO;
 import com.springleaf.zhihui.model.entity.Note;
 import com.springleaf.zhihui.model.vo.note.NoteByCategoryVO;
 import com.springleaf.zhihui.model.vo.note.NoteVO;
@@ -58,11 +59,15 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
-    public Result<Void> updateNote(Note note) {
-        Note updateNote = noteMapper.selectNoteByNoteId(note.getNoteId());
+    public Result<Void> updateNote(NoteUpdateDTO noteUpdateDTO) {
+        Note updateNote = noteMapper.selectNoteByNoteId(noteUpdateDTO.getNoteId());
         if (updateNote == null) {
             return Result.error("找不到该笔记");
         }
+        Note note = new Note();
+        note.setNoteId(noteUpdateDTO.getNoteId());
+        note.setTitle(noteUpdateDTO.getTitle());
+        note.setContent(noteUpdateDTO.getContent());
         noteMapper.updateNote(note);
         return Result.success();
     }

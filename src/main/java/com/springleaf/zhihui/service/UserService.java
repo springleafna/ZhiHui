@@ -1,9 +1,9 @@
 package com.springleaf.zhihui.service;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.model.dto.UserRegisterDTO;
+import com.springleaf.zhihui.model.dto.user.UserRegisterDTO;
 import com.springleaf.zhihui.model.entity.User;
-import com.springleaf.zhihui.model.vo.UserVO;
+import com.springleaf.zhihui.model.vo.user.UserVO;
 
 public interface UserService {
     // 用户注册

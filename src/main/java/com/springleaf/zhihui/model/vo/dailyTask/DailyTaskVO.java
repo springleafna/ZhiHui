@@ -1,4 +1,4 @@
-package com.springleaf.zhihui.model.vo;
+package com.springleaf.zhihui.model.vo.dailyTask;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;

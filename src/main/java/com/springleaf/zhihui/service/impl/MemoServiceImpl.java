@@ -1,12 +1,11 @@
 package com.springleaf.zhihui.service.impl;
 
-import cn.hutool.core.collection.CollectionUtil;
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.model.dto.MemoDTO;
-import com.springleaf.zhihui.model.dto.MemoUpdateDTO;
+import com.springleaf.zhihui.model.dto.memo.MemoDTO;
+import com.springleaf.zhihui.model.dto.memo.MemoUpdateDTO;
 import com.springleaf.zhihui.model.entity.Memo;
 import com.springleaf.zhihui.mapper.MemoMapper;
-import com.springleaf.zhihui.model.vo.MemoVO;
+import com.springleaf.zhihui.model.vo.memo.MemoVO;
 import com.springleaf.zhihui.service.MemoService;
 import com.springleaf.zhihui.utils.ThreadLocalUtil;
 import org.springframework.beans.factory.annotation.Autowired;

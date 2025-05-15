@@ -3,16 +3,15 @@ package com.springleaf.zhihui.service.impl;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.stp.parameter.SaLoginParameter;
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.model.dto.UserRegisterDTO;
+import com.springleaf.zhihui.model.dto.user.UserRegisterDTO;
 import com.springleaf.zhihui.model.entity.User;
 import com.springleaf.zhihui.mapper.UserMapper;
-import com.springleaf.zhihui.model.vo.UserVO;
+import com.springleaf.zhihui.model.vo.user.UserVO;
 import com.springleaf.zhihui.service.UserService;
 import com.springleaf.zhihui.utils.AccountValidatorUtil;
 import com.springleaf.zhihui.utils.PasswordUtil;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
 

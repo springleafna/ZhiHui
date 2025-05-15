@@ -1,7 +1,8 @@
 package com.springleaf.zhihui.controller;
 
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.model.dto.NoteDTO;
+import com.springleaf.zhihui.model.dto.note.NoteDTO;
+import com.springleaf.zhihui.model.dto.note.NoteUpdateDTO;
 import com.springleaf.zhihui.model.entity.Note;
 import com.springleaf.zhihui.model.vo.note.NoteByCategoryVO;
 import com.springleaf.zhihui.model.vo.note.NoteVO;
@@ -58,9 +59,12 @@ public class NoteController {
         return noteService.deleteNote(noteId);
     }
 
+    /**
+     * 更新笔记
+     */
     @PutMapping("/updateNote")
-    public Result<Void> updateNote(@RequestBody Note note) {
-        return noteService.updateNote(note);
+    public Result<Void> updateNote(@RequestBody NoteUpdateDTO noteUpdateDTO) {
+        return noteService.updateNote(noteUpdateDTO);
     }
 
     @GetMapping("/selectNote")

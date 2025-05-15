@@ -2,10 +2,10 @@ package com.springleaf.zhihui.controller;
 
 import cn.dev33.satoken.stp.StpUtil;
 import com.springleaf.zhihui.common.Result;
-import com.springleaf.zhihui.model.dto.UserLoginDTO;
-import com.springleaf.zhihui.model.dto.UserRegisterDTO;
+import com.springleaf.zhihui.model.dto.user.UserLoginDTO;
+import com.springleaf.zhihui.model.dto.user.UserRegisterDTO;
 import com.springleaf.zhihui.model.entity.User;
-import com.springleaf.zhihui.model.vo.UserVO;
+import com.springleaf.zhihui.model.vo.user.UserVO;
 import com.springleaf.zhihui.service.UserService;
 import com.springleaf.zhihui.utils.ThreadLocalUtil;
 import jakarta.annotation.Resource;

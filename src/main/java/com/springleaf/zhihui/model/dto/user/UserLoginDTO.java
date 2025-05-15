@@ -1,4 +1,4 @@
-package com.springleaf.zhihui.model.dto;
+package com.springleaf.zhihui.model.dto.user;
 
 import lombok.Data;
 
