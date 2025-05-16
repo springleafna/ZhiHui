@@ -15,8 +15,12 @@ import org.springframework.util.DigestUtils;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.format.TextStyle;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 @SpringBootTest
@@ -45,5 +49,19 @@ public class ApiTest {
 
         Integer i = dailyTaskMapper.countDailyTask(1l, today);
         System.out.println("today Task:" + i);
+    }
+
+    @Test
+    public void getDate() {
+        // 获取当前日期
+        LocalDate today = LocalDate.now();
+        System.out.println("当前日期: " + today); // 格式：2025-05-16
+
+        // 获取今天是星期几（英文）
+        DayOfWeek dayOfWeek = today.getDayOfWeek();
+
+        // 获取中文星期几
+        String dayOfWeekChinese = dayOfWeek.getDisplayName(TextStyle.FULL, Locale.CHINA);
+        System.out.println("今天是星期几（中文）: " + dayOfWeekChinese); // 例如：星期五
     }
 }
