@@ -2,8 +2,10 @@ package com.springleaf.zhihui;
 
 import com.springleaf.zhihui.mapper.DailyTaskMapper;
 import com.springleaf.zhihui.mapper.GroupTaskMapper;
+import com.springleaf.zhihui.mapper.LongTermTaskMapper;
 import com.springleaf.zhihui.model.entity.DailyTask;
 import com.springleaf.zhihui.model.entity.GroupTask;
+import com.springleaf.zhihui.model.entity.LongTermTask;
 import com.springleaf.zhihui.service.LongTermTaskService;
 import com.springleaf.zhihui.utils.PasswordUtil;
 import jakarta.annotation.Resource;
@@ -37,6 +39,9 @@ public class ApiTest {
     private GroupTaskMapper groupTaskMapper;
     @Resource
     private DailyTaskMapper dailyTaskMapper;
+    @Resource
+    private LongTermTaskMapper longTermTaskMapper;
+
     @Test
     public void test(){
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
@@ -68,23 +73,24 @@ public class ApiTest {
     }
 
     @Test
-    public void beachInsert() {
-        // 获取今日时间
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-        String todayStr = sdf.format(new Date());
-        Date today;
-        try {
-            today = sdf.parse(todayStr);
-        } catch (ParseException e) {
-            throw new RuntimeException("日期解析失败", e);
-        }
-
+    public void beachInsertDailyTask() {
         DailyTask dailyTask = new DailyTask();
         dailyTask.setUserId(1L);
         dailyTask.setTitle("ceshi");
-        dailyTask.setTaskDate(today);
+        dailyTask.setTaskDate(new Date("2025-05-17"));
         List<DailyTask> dailyTaskList = new ArrayList<>();
         dailyTaskList.add(dailyTask);
         dailyTaskMapper.saveDailyTaskList(dailyTaskList);
+    }
+
+    @Test
+    public void beachInsertLongTermTask() {
+        List<LongTermTask> longTermTaskList = new ArrayList<>();
+        LongTermTask longTermTask = new LongTermTask();
+        longTermTask.setTaskName("能不能行");
+        longTermTask.setUserId(1L);
+        longTermTask.setCategoryId(1);
+        longTermTaskList.add(longTermTask);
+        longTermTaskMapper.saveLongTermTaskList(longTermTaskList);
     }
 }

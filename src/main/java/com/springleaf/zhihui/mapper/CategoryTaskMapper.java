@@ -38,4 +38,9 @@ public interface CategoryTaskMapper {
      * 软删除该groupId下的所有任务类
      */
     void deleteCategoryTaskByGroupIdList(Integer groupId);
+
+    /**
+     * 根据名称和用户Id查找任务类
+     */
+    CategoryTask selectByNameAndGroupId(@Param("categoryName") String categoryName, @Param("groupId") Integer groupId);
 }

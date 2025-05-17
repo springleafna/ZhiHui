@@ -42,7 +42,7 @@ public class AIController {
     private LongTermTaskService longTermTaskService;
 
     /**
-     * 根据用户输入创建计划
+     * AI根据用户输入自动创建计划
      */
     @GetMapping("/GenerateTask")
     public Result<String> GenerateTask(@RequestParam String prompt) throws IOException {
@@ -79,7 +79,7 @@ public class AIController {
     }
 
     /**
-     * 总结今日计划
+     * AI总结今日计划
      */
     @GetMapping("/summarizeTask")
     public Result<String> summarizeTask(@RequestParam String prompt) throws IOException {

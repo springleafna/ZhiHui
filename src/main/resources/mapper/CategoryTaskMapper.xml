@@ -58,4 +58,8 @@
         SELECT category_id FROM tb_category_task WHERE group_id = #{groupId} AND deleted = 0
     </select>
 
+    <select id="selectByNameAndGroupId" resultMap="CategoryTaskResultMap">
+        SELECT * FROM tb_category_task WHERE category_name = #{categoryName} AND group_id = #{groupId} AND deleted = 0
+    </select>
+
 </mapper>

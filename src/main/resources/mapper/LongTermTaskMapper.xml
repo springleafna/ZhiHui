@@ -59,8 +59,39 @@
     </insert>
 
     <insert id="saveLongTermTaskList">
-    /*TODO*/
+        INSERT INTO tb_long_term_task
+        (category_id, task_name, description, due_date, priority, sort_order, user_id)
+        VALUES
+        <foreach collection="longTermTaskList" item="longTermTask" separator=",">
+            (
+            #{longTermTask.categoryId},
+            #{longTermTask.taskName},
+            <choose>
+                <when test="longTermTask.description != null and longTermTask.description != ''">#{longTermTask.description}</when>
+                <otherwise>NULL</otherwise>
+            </choose>,
+            <choose>
+                <when test="longTermTask.dueDate != null">#{longTermTask.dueDate}</when>
+                <otherwise>NULL</otherwise>
+            </choose>,
+            <choose>
+                <when test="longTermTask.priority != null">#{longTermTask.priority}</when>
+                <otherwise>NULL</otherwise>
+            </choose>,
+            <choose>
+                <when test="longTermTask.sortOrder != null">#{longTermTask.sortOrder}</when>
+                <otherwise>NULL</otherwise>
+            </choose>,
+            <choose>
+                <when test="longTermTask.userId != null">#{longTermTask.userId}</when>
+                <otherwise>NULL</otherwise>
+            </choose>
+            )
+        </foreach>
     </insert>
+
+
+
 
     <delete id="deleteLongTermTaskById">
         UPDATE tb_long_term_task SET deleted = 1 WHERE long_term_task_id = #{longTermTaskId}

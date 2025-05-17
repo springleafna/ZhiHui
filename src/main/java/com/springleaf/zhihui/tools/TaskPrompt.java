@@ -41,7 +41,7 @@ public class TaskPrompt {
                   "longTermTask": [{
                     "taskName": "(长期任务名称，必填)",
                     "description": "长期任务描述，选填",
-                    "dueDate": "截止日期，选填(日期格式必须yyyy-MM-dd HH:mm:ss)，如果用户没有说明具体时间则为空，不要自行随机设置",
+                    "dueDate": "截止日期，选填(日期格式必须yyyy-MM-dd HH:mm:ss)，如果用户没有说明具体时间则为空，不要自行随机设置，如果对于HH:mm:ss没有明确指定，则为23:59:59",
                     "priority": "任务紧急程度，必填(0(低)/1(中)/2(高))"
                   }]
                 }""","json1", """

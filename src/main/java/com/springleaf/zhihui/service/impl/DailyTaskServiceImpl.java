@@ -183,7 +183,7 @@ public class DailyTaskServiceImpl implements DailyTaskService {
         dailyTask.setTitle(dto.getTitle());
         dailyTask.setDescription(dto.getDescription());
         dailyTask.setStartTime(dto.getStartTime());
-        dailyTask.setEndTime(dailyTask.getEndTime());
+        dailyTask.setEndTime(dto.getEndTime());
         dailyTask.setPriority(dto.getPriority());
         dailyTask.setUserId(userId);
         dailyTask.setTaskDate(today);

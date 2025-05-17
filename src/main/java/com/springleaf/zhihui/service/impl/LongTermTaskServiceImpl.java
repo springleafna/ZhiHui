@@ -201,53 +201,74 @@ public class LongTermTaskServiceImpl implements LongTermTaskService {
     }
 
     @Override
-    public void saveLongTermTaskByAI(List<LongTermTaskJsonDTO> longTermTask) {
+    public void saveLongTermTaskByAI(List<LongTermTaskJsonDTO> longTermTaskJsonDTOList) {
         Long userId = ThreadLocalUtil.get();
-        if (longTermTask == null) {
+        if (longTermTaskJsonDTOList == null) {
             return;
         }
 
-        // 1. 查询该用户是否存在名称为AI的任务组，没有则创建
+        // 查询该用户是否存在名称为AI的任务组，没有则创建，再转换为LongTermTask集合进行批量创建
         GroupTask groupTask = groupTaskMapper.selectGroupTaskByGroupName("AI", userId);
-        if (groupTask == null) {
+        if (groupTask == null) { // 1. 没有AI任务组
             GroupTask g = new GroupTask();
             g.setUserId(userId);
             g.setGroupName("AI");
-            int groupId = groupTaskMapper.insertGroupTask(g);
+            // 1.1 创建AI任务组，获取任务组Id
+            groupTaskMapper.insertGroupTask(g);
+            int groupId = g.getGroupId();
 
-            // 在该任务组下创建任务类
-            CategoryTask c = new CategoryTask();
-            c.setGroupId();
-            c.setCategoryName("AI");
-            int categoryId = categoryTaskMapper.insertCategoryTask(c);
-
-            // 在该任务类下创建长期任务
-            List<LongTermTask> longTermTaskList = longTermTask.stream()
-                    .map(dto -> converToCategory(dto, userId, categoryId))
-                    .toList();
+            // 1.2 在该AI任务组下创建任务类，并获取一个LongTermTask集合
+            List<LongTermTask> longTermTaskList = createLongTermTaskThroughCategory(longTermTaskJsonDTOList, groupId, userId);
             log.info("AI创建任务，保存长期任务集合：{}", longTermTaskList);
+            // 1.3 将该LongTermTask集合批量存入数据库，从而实现长期任务的创建
             longTermTaskMapper.saveLongTermTaskList(longTermTaskList);
         } else {
-            // 2.如果存在AI任务组，就查询该AI任务组下是否有名称为AI的任务类
-
+            // 2.存在AI任务组，就查询该AI任务组下是否有名称为AI的任务类
+            // 2.1 查询是否存在AI任务类
+            CategoryTask g = categoryTaskMapper.selectByNameAndGroupId("AI", groupTask.getGroupId());
+            List<LongTermTask> longTermTaskList;
+            if (g != null) {    // 2.1.1存在AI任务类
+                // 2.1.2 转换为LongTermTask集合
+                longTermTaskList = longTermTaskJsonDTOList.stream()
+                        .map(dto -> convertToCategory(dto, userId, g.getCategoryId()))
+                        .toList();
+            } else {    // 2.2 不存在AI任务类，则创建AI类，再在该任务类下创建长期任务
+                longTermTaskList = createLongTermTaskThroughCategory(longTermTaskJsonDTOList, groupTask.getGroupId(), userId);
+            }
+            log.info("AI创建任务，保存长期任务集合：{}", longTermTaskList);
+            // 2.2.1 将该LongTermTask集合批量存入数据库，从而实现长期任务的创建
+            longTermTaskMapper.saveLongTermTaskList(longTermTaskList);
         }
-
-        // 3. 转换实体类，批量插入长期任务
     }
 
-    private LongTermTask converToCategory(LongTermTaskJsonDTO dto, Long userId, int categoryId) {
+    // 在AI任务组下创建AI任务类，并返回一个LongTermTask集合
+    private List<LongTermTask> createLongTermTaskThroughCategory(List<LongTermTaskJsonDTO> longTermTaskJsonDTOList, Integer groupId, Long userId) {
+        // 在该任务组下创建一个AI任务类
+        CategoryTask c = new CategoryTask();
+        c.setGroupId(groupId);
+        c.setCategoryName("AI");
+        categoryTaskMapper.insertCategoryTask(c);
+        int categoryId = c.getCategoryId();
+
+        // 在该任务类下创建长期任务 转换为LongTermTask集合
+        return longTermTaskJsonDTOList.stream()
+                .map(dto -> convertToCategory(dto, userId, categoryId))
+                .toList();
+    }
+
+    // 将 LongTermTaskJsonDTO 转换为 LongTermTask对象
+    private LongTermTask convertToCategory(LongTermTaskJsonDTO source, Long userId, int categoryId) {
         LongTermTask longTermTask = new LongTermTask();
         longTermTask.setCategoryId(categoryId);
-        longTermTask.setTaskName(dto.getTaskName());
-        longTermTask.setDescription(dto.getDescription());
-        longTermTask.setDueDate(dto.getDueDate());
-        longTermTask.setPriority(dto.getPriority());
-        // TODO longTermTask.setUserId(userId);
+        longTermTask.setTaskName(source.getTaskName());
+        longTermTask.setDescription(source.getDescription());
+        longTermTask.setDueDate(source.getDueDate());
+        longTermTask.setPriority(source.getPriority());
+        longTermTask.setUserId(userId);
         return longTermTask;
-
     }
 
-    // 将LongTermTask集合转换为VO集合
+    // 将 LongTermTask集合 转换为 LongTermTaskVO集合
     private List<LongTermTaskVO> convertToTaskVOs(List<LongTermTask> source) {
         List<LongTermTaskVO> target = new ArrayList<>(source.size());
         for (LongTermTask l : source) {
@@ -257,7 +278,7 @@ public class LongTermTaskServiceImpl implements LongTermTaskService {
         return target;
     }
 
-    // 将CategoryTask转换为VO对象
+    // 将 CategoryTask 转换为 CategoryTaskVO对象
     private CategoryTaskVO convertToCategoryVO(CategoryTask source) {
         CategoryTaskVO target = new CategoryTaskVO();
         target.setCategoryId(source.getCategoryId());
@@ -267,7 +288,7 @@ public class LongTermTaskServiceImpl implements LongTermTaskService {
         return target;
     }
 
-    // 将GroupTask转换为VO对象
+    // 将 GroupTask 转换为 GroupTaskVO对象
     private GroupTaskVO convertToGroupVO(GroupTask source) {
         GroupTaskVO target = new GroupTaskVO();
         target.setGroupId(source.getGroupId());
@@ -281,15 +302,15 @@ public class LongTermTaskServiceImpl implements LongTermTaskService {
     /**
      * 将LongTermTask对象转换为VO对象
      */
-    private LongTermTaskVO convertToLongTermTaskVO(LongTermTask l) {
+    private LongTermTaskVO convertToLongTermTaskVO(LongTermTask source) {
         LongTermTaskVO longTermTaskVO = new LongTermTaskVO();
-        longTermTaskVO.setTaskName(l.getTaskName());
-        longTermTaskVO.setLongTerTaskId(l.getLongTermTaskId());
-        longTermTaskVO.setCategoryId(l.getCategoryId());
-        longTermTaskVO.setCompleted(l.getCompleted());
-        longTermTaskVO.setDescription(l.getDescription());
-        longTermTaskVO.setPriority(l.getPriority());
-        longTermTaskVO.setDueDate(l.getDueDate());
+        longTermTaskVO.setTaskName(source.getTaskName());
+        longTermTaskVO.setLongTerTaskId(source.getLongTermTaskId());
+        longTermTaskVO.setCategoryId(source.getCategoryId());
+        longTermTaskVO.setCompleted(source.getCompleted());
+        longTermTaskVO.setDescription(source.getDescription());
+        longTermTaskVO.setPriority(source.getPriority());
+        longTermTaskVO.setDueDate(source.getDueDate());
 
         return longTermTaskVO;
     }
