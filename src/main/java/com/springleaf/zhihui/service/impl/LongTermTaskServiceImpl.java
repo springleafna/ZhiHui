@@ -74,6 +74,7 @@ public class LongTermTaskServiceImpl implements LongTermTaskService {
         }
         LongTermTask longTermTask = new LongTermTask();
         BeanUtils.copyProperties(longTermTaskDTO, longTermTask);
+        longTermTask.setUserId(ThreadLocalUtil.get());
         longTermTaskMapper.saveLongTermTask(longTermTask);
         return Result.success();
     }

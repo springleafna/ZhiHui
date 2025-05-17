@@ -17,6 +17,8 @@ public class LongTermTask {
 
     private Integer categoryId; // 所属任务类ID
 
+    private Long userId; // 用户Id
+
     private String taskName; // 任务名称
 
     private String description; // 任务描述
