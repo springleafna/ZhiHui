@@ -66,7 +66,6 @@ public interface LongTermTaskMapper {
 
     /**
      * 获取用户所有未完成长期任务数
-     * TODO 由于长期任务未添加用户Id字段，所有查询稍显麻烦，后续添加用户Id字段
      */
     Integer countAllLongTermTask(Long userId);
 

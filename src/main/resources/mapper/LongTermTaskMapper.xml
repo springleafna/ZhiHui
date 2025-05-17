@@ -7,6 +7,7 @@
         <result column="category_id" property="categoryId" />
         <result column="task_name" property="taskName" />
         <result column="description" property="description" />
+        <result column="user_id" property="userId" />
         <result column="due_date" property="dueDate" />
         <result column="priority" property="priority" />
         <result column="completed" property="completed" />
@@ -53,8 +54,8 @@
     </select>
 
     <insert id="saveLongTermTask">
-        INSERT INTO tb_long_term_task (category_id, task_name, description, due_date, priority, completed, sort_order)
-        VALUES (#{categoryId}, #{taskName}, #{description}, #{dueDate}, #{priority}, 0, #{sortOrder})
+        INSERT INTO tb_long_term_task (category_id, task_name, description, due_date, priority, completed, sort_order, user_id)
+        VALUES (#{categoryId}, #{taskName}, #{description}, #{dueDate}, #{priority}, 0, #{sortOrder}, #{userId})
     </insert>
 
     <insert id="saveLongTermTaskList">
@@ -95,7 +96,7 @@
     </select>
 
     <select id="countAllLongTermTask" resultType="java.lang.Integer">
-        SELECT COUNT(*) FROM tb_long_term_task WHERE deleted = 0 AND completed = 0
+        SELECT COUNT(*) FROM tb_long_term_task WHERE user_id = #{userId} AND deleted = 0 AND completed = 0
     </select>
 
 </mapper>
