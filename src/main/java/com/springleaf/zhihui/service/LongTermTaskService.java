@@ -3,6 +3,7 @@ package com.springleaf.zhihui.service;
 import com.springleaf.zhihui.common.Result;
 import com.springleaf.zhihui.model.dto.longtermtask.LongTermTaskDTO;
 import com.springleaf.zhihui.model.dto.longtermtask.LongTermTaskUpdateDTO;
+import com.springleaf.zhihui.model.dto.task.LongTermTaskJsonDTO;
 import com.springleaf.zhihui.model.vo.longtermtask.CategoryTaskVO;
 import com.springleaf.zhihui.model.vo.longtermtask.GroupTaskVO;
 import com.springleaf.zhihui.model.vo.longtermtask.LongTermTaskListVO;
@@ -54,4 +55,9 @@ public interface LongTermTaskService {
      * 获取用户所有未完成长期任务数
      */
     Result<Integer> countAllLongTermTask();
+
+    /**
+     * 使用AI生成的JSON转换为实体类的数据创建新的长期任务
+     */
+    void saveLongTermTaskByAI(List<LongTermTaskJsonDTO> longTermTask);
 }

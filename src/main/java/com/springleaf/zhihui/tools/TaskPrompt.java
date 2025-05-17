@@ -34,8 +34,8 @@ public class TaskPrompt {
                   "dailyTask": [{
                     "title": "(每日任务标题，必填)",
                     "description": "每日任务描述，选填",
-                    "startTime": "开始时间，选填(日期格式必须HH:mm)",
-                    "endTime": "结束时间，选填(必须>startTime, HH:mm)",
+                    "startTime": "开始时间，选填(日期格式必须HH:mm:ss)",
+                    "endTime": "结束时间，选填(必须>startTime, HH:mm:ss)",
                     "priority": "任务紧急程度，必填(0(低)/1(中)/2(高))"
                   }],
                   "longTermTask": [{

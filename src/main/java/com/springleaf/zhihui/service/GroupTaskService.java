@@ -16,8 +16,6 @@ public interface GroupTaskService {
 
     Result<GroupTask> selectGroupTaskByGroupId(Integer groupId);
 
-    Result<GroupTask> selectGroupTaskByGroupName(String groupName);
-
     /**
      * 获取用户的所有任务组
      */

@@ -29,7 +29,7 @@
     </select>
 
     <select id="selectGroupTaskByGroupName" resultMap="groupTaskResultMap">
-        SELECT * FROM tb_group_task WHERE group_name LIKE CONCAT('%', #{groupName}, '%') AND deleted = 0
+        SELECT * FROM tb_group_task WHERE group_name = #{groupName} AND user_id = #{userId} AND deleted = 0
     </select>
 
     <select id="listGroupTask" resultMap="groupTaskResultMap">

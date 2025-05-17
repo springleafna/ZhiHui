@@ -69,4 +69,9 @@ public interface LongTermTaskMapper {
      * TODO 由于长期任务未添加用户Id字段，所有查询稍显麻烦，后续添加用户Id字段
      */
     Integer countAllLongTermTask(Long userId);
+
+    /**
+     * 批量插入长期任务
+     */
+    void saveLongTermTaskList(List<LongTermTask> longTermTaskList);
 }

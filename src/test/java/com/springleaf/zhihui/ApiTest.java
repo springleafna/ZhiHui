@@ -2,6 +2,7 @@ package com.springleaf.zhihui;
 
 import com.springleaf.zhihui.mapper.DailyTaskMapper;
 import com.springleaf.zhihui.mapper.GroupTaskMapper;
+import com.springleaf.zhihui.model.entity.DailyTask;
 import com.springleaf.zhihui.model.entity.GroupTask;
 import com.springleaf.zhihui.service.LongTermTaskService;
 import com.springleaf.zhihui.utils.PasswordUtil;
@@ -18,6 +19,7 @@ import java.text.SimpleDateFormat;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.format.TextStyle;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -63,5 +65,26 @@ public class ApiTest {
         // 获取中文星期几
         String dayOfWeekChinese = dayOfWeek.getDisplayName(TextStyle.FULL, Locale.CHINA);
         System.out.println("今天是星期几（中文）: " + dayOfWeekChinese); // 例如：星期五
+    }
+
+    @Test
+    public void beachInsert() {
+        // 获取今日时间
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        String todayStr = sdf.format(new Date());
+        Date today;
+        try {
+            today = sdf.parse(todayStr);
+        } catch (ParseException e) {
+            throw new RuntimeException("日期解析失败", e);
+        }
+
+        DailyTask dailyTask = new DailyTask();
+        dailyTask.setUserId(1L);
+        dailyTask.setTitle("ceshi");
+        dailyTask.setTaskDate(today);
+        List<DailyTask> dailyTaskList = new ArrayList<>();
+        dailyTaskList.add(dailyTask);
+        dailyTaskMapper.saveDailyTaskList(dailyTaskList);
     }
 }

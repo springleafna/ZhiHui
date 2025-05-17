@@ -3,6 +3,7 @@ package com.springleaf.zhihui.service.impl;
 import com.springleaf.zhihui.common.Result;
 import com.springleaf.zhihui.model.dto.dailyTask.DailyTaskDTO;
 import com.springleaf.zhihui.model.dto.dailyTask.DailyTaskUpdateDTO;
+import com.springleaf.zhihui.model.dto.task.DailyTaskJsonDTO;
 import com.springleaf.zhihui.model.entity.DailyTask;
 import com.springleaf.zhihui.model.vo.dailyTask.DailyTaskListVO;
 import com.springleaf.zhihui.model.vo.dailyTask.DailyTaskVO;
@@ -150,6 +151,43 @@ public class DailyTaskServiceImpl implements DailyTaskService {
 
         Integer count = dailyTaskMapper.countDailyTask(userId, today);
         return Result.success(count);
+    }
+
+    @Override
+    public void saveDailyTaskByAI(List<DailyTaskJsonDTO> dailyTask) {
+        Long userId = ThreadLocalUtil.get();
+        if (dailyTask == null) {
+            return;
+        }
+
+        // 获取今日时间
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        String todayStr = sdf.format(new Date());
+        Date today;
+        try {
+            today = sdf.parse(todayStr);
+        } catch (ParseException e) {
+            throw new RuntimeException("日期解析失败", e);
+        }
+
+        List<DailyTask> dailyTaskList = dailyTask.stream()
+                .map(dto -> converToDailyTask(dto, userId, today))
+                .toList();
+        log.info("AI创建任务，保存每日任务集合：{}", dailyTaskList);
+
+        dailyTaskMapper.saveDailyTaskList(dailyTaskList);
+    }
+
+    private DailyTask converToDailyTask(DailyTaskJsonDTO dto, Long userId, Date today) {
+        DailyTask dailyTask = new DailyTask();
+        dailyTask.setTitle(dto.getTitle());
+        dailyTask.setDescription(dto.getDescription());
+        dailyTask.setStartTime(dto.getStartTime());
+        dailyTask.setEndTime(dailyTask.getEndTime());
+        dailyTask.setPriority(dto.getPriority());
+        dailyTask.setUserId(userId);
+        dailyTask.setTaskDate(today);
+        return dailyTask;
     }
 
 

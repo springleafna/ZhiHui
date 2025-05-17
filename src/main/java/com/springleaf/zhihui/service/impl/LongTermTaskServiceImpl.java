@@ -5,6 +5,7 @@ import com.springleaf.zhihui.mapper.CategoryTaskMapper;
 import com.springleaf.zhihui.mapper.GroupTaskMapper;
 import com.springleaf.zhihui.model.dto.longtermtask.LongTermTaskDTO;
 import com.springleaf.zhihui.model.dto.longtermtask.LongTermTaskUpdateDTO;
+import com.springleaf.zhihui.model.dto.task.LongTermTaskJsonDTO;
 import com.springleaf.zhihui.model.entity.CategoryTask;
 import com.springleaf.zhihui.model.entity.GroupTask;
 import com.springleaf.zhihui.model.entity.LongTermTask;
@@ -196,6 +197,53 @@ public class LongTermTaskServiceImpl implements LongTermTaskService {
 
         Integer count = longTermTaskMapper.countAllLongTermTask(userId);
         return Result.success(count);
+    }
+
+    @Override
+    public void saveLongTermTaskByAI(List<LongTermTaskJsonDTO> longTermTask) {
+        Long userId = ThreadLocalUtil.get();
+        if (longTermTask == null) {
+            return;
+        }
+
+        // 1. 查询该用户是否存在名称为AI的任务组，没有则创建
+        GroupTask groupTask = groupTaskMapper.selectGroupTaskByGroupName("AI", userId);
+        if (groupTask == null) {
+            GroupTask g = new GroupTask();
+            g.setUserId(userId);
+            g.setGroupName("AI");
+            int groupId = groupTaskMapper.insertGroupTask(g);
+
+            // 在该任务组下创建任务类
+            CategoryTask c = new CategoryTask();
+            c.setGroupId();
+            c.setCategoryName("AI");
+            int categoryId = categoryTaskMapper.insertCategoryTask(c);
+
+            // 在该任务类下创建长期任务
+            List<LongTermTask> longTermTaskList = longTermTask.stream()
+                    .map(dto -> converToCategory(dto, userId, categoryId))
+                    .toList();
+            log.info("AI创建任务，保存长期任务集合：{}", longTermTaskList);
+            longTermTaskMapper.saveLongTermTaskList(longTermTaskList);
+        } else {
+            // 2.如果存在AI任务组，就查询该AI任务组下是否有名称为AI的任务类
+
+        }
+
+        // 3. 转换实体类，批量插入长期任务
+    }
+
+    private LongTermTask converToCategory(LongTermTaskJsonDTO dto, Long userId, int categoryId) {
+        LongTermTask longTermTask = new LongTermTask();
+        longTermTask.setCategoryId(categoryId);
+        longTermTask.setTaskName(dto.getTaskName());
+        longTermTask.setDescription(dto.getDescription());
+        longTermTask.setDueDate(dto.getDueDate());
+        longTermTask.setPriority(dto.getPriority());
+        // TODO longTermTask.setUserId(userId);
+        return longTermTask;
+
     }
 
     // 将LongTermTask集合转换为VO集合

@@ -57,6 +57,10 @@
         VALUES (#{categoryId}, #{taskName}, #{description}, #{dueDate}, #{priority}, 0, #{sortOrder})
     </insert>
 
+    <insert id="saveLongTermTaskList">
+    /*TODO*/
+    </insert>
+
     <delete id="deleteLongTermTaskById">
         UPDATE tb_long_term_task SET deleted = 1 WHERE long_term_task_id = #{longTermTaskId}
     </delete>

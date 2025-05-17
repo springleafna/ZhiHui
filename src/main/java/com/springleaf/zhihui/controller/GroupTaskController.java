@@ -40,8 +40,4 @@ public class GroupTaskController {
         return groupTaskService.selectGroupTaskByGroupId(groupId);
     }
 
-    @GetMapping("/{groupName}")
-    public Result<GroupTask> selectGroupTaskByGroupName(@PathVariable("groupName") String groupName) {
-        return groupTaskService.selectGroupTaskByGroupName(groupName);
-    }
 }

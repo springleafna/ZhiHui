@@ -54,4 +54,9 @@ public interface DailyTaskMapper {
      * 获取用户某天的每日任务数量
      */
     Integer countDailyTask(Long userId, Date taskDate);
+
+    /**
+     * 批量插入每日任务
+     */
+    void saveDailyTaskList(List<DailyTask> dailyTaskList);
 }

@@ -16,7 +16,7 @@ public interface GroupTaskMapper {
 
     GroupTask selectGroupTaskByGroupId(@Param("groupId") Integer groupId);
 
-    GroupTask selectGroupTaskByGroupName(@Param("groupName") String groupName);
+    GroupTask selectGroupTaskByGroupName(@Param("groupName") String groupName, @Param("userId") Long userId);
 
     /**
      * 获取用户的所有任务组

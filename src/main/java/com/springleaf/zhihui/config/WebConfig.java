@@ -43,7 +43,6 @@ public class WebConfig implements WebMvcConfigurer {
                 .excludePathPatterns(
                         "/api/user/loginPassword",
                         "/api/user/register",
-                        "/api/ai/**",
                         "/error"
                 ).order(0);
 

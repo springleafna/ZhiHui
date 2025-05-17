@@ -102,15 +102,6 @@ public class GroupTaskServiceImpl implements GroupTaskService {
     }
 
     @Override
-    public Result<GroupTask> selectGroupTaskByGroupName(String groupName) {
-        GroupTask groupTask = groupTaskMapper.selectGroupTaskByGroupName(groupName);
-        if (groupTask == null) {
-            return Result.error("该小组不存在");
-        }
-        return Result.success(groupTask);
-    }
-
-    @Override
     public Result<List<GroupTaskVO>> listGroupTask(Long userId) {
         if (userId == null) {
             return Result.error("用户Id不能为空！");

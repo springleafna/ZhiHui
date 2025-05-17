@@ -48,6 +48,41 @@
         )
     </insert>
 
+    <insert id="saveDailyTaskList">
+        INSERT INTO tb_daily_task (user_id, task_date, title
+        <if test="dailyTaskList[0].description != null and dailyTaskList[0].description != ''">
+            , description
+        </if>
+        <if test="dailyTaskList[0].startTime != null">
+            , start_time
+        </if>
+        <if test="dailyTaskList[0].endTime != null">
+            , end_time
+        </if>
+        <if test="dailyTaskList[0].priority != null">
+            , priority
+        </if>
+        )
+        VALUES
+        <foreach collection="dailyTaskList" item="dailyTask" separator=",">
+            (#{dailyTask.userId}, #{dailyTask.taskDate}, #{dailyTask.title}
+            <if test="dailyTask.description != null and dailyTask.description != ''">
+                , #{dailyTask.description}
+            </if>
+            <if test="dailyTask.startTime != null">
+                , #{dailyTask.startTime}
+            </if>
+            <if test="dailyTask.endTime != null">
+                , #{dailyTask.endTime}
+            </if>
+            <if test="dailyTask.priority != null">
+                , #{dailyTask.priority}
+            </if>
+            )
+        </foreach>
+    </insert>
+
+
     <update id="updateDailyTaskCompleted">
         UPDATE tb_daily_task SET completed = #{completed} WHERE daily_task_id = #{dailyTaskId} AND deleted = 0
     </update>

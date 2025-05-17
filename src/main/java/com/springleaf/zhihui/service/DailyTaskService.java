@@ -3,9 +3,11 @@ package com.springleaf.zhihui.service;
 import com.springleaf.zhihui.common.Result;
 import com.springleaf.zhihui.model.dto.dailyTask.DailyTaskDTO;
 import com.springleaf.zhihui.model.dto.dailyTask.DailyTaskUpdateDTO;
+import com.springleaf.zhihui.model.dto.task.DailyTaskJsonDTO;
 import com.springleaf.zhihui.model.vo.dailyTask.DailyTaskListVO;
 
 import java.util.Date;
+import java.util.List;
 
 public interface DailyTaskService {
     /**
@@ -38,4 +40,8 @@ public interface DailyTaskService {
      */
     Result<Integer> countDailyTaskByUserId();
 
+    /**
+     * 根据AI生成JSON创建每日任务
+     */
+    void saveDailyTaskByAI(List<DailyTaskJsonDTO> dailyTask);
 }
