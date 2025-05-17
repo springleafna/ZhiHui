@@ -174,4 +174,14 @@ public class NoteServiceImpl implements NoteService {
         }
         return Result.success(noteByCategoryVOList);
     }
+
+    @Override
+    public Result<Integer> countNote() {
+        Long userId = ThreadLocalUtil.get();
+        if (userId ==  null) {
+            return Result.error("用户Id不能为空！");
+        }
+        int count = noteMapper.countNoteByUserId(userId);
+        return Result.success(count);
+    }
 }

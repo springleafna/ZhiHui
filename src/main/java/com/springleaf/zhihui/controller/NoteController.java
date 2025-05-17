@@ -67,6 +67,14 @@ public class NoteController {
         return noteService.updateNote(noteUpdateDTO);
     }
 
+    /**
+     * 获取用户笔记数
+     */
+    @GetMapping("/count")
+    public Result<Integer> getNoteCount() {
+        return noteService.countNote();
+    }
+
     @GetMapping("/selectNote")
     public Result<NoteVO> selectNoteByNoteId(@RequestParam Long noteId) {
         return noteService.selectNoteByNoteId(noteId);

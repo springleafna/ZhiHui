@@ -26,4 +26,6 @@ public interface NoteService {
     Result<List<NoteByCategoryVO>> selectNoteListNoCategoryId();
 
     Result<List<NoteByCategoryVO>> selectNoteListAll();
+
+    Result<Integer> countNote();
 }

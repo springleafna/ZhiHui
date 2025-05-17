@@ -1,6 +1,7 @@
 package com.springleaf.zhihui.controller;
 
 import com.springleaf.zhihui.common.Result;
+import com.springleaf.zhihui.tools.SummarizeTaskPrompt;
 import com.springleaf.zhihui.tools.TaskPrompt;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
@@ -29,8 +30,11 @@ public class AIController {
     @Resource
     private ChatClient chatClient;
 
-    @GetMapping("/task")
-    public Result<String> Generate(@RequestParam String prompt) throws IOException {
+    /**
+     * 根据用户输入创建计划
+     */
+    @GetMapping("/GenerateTask")
+    public Result<String> GenerateTask(@RequestParam String prompt) throws IOException {
         String content = chatClient
                 .prompt(TaskPrompt.generatePrompt())
                 .user(prompt)
@@ -43,6 +47,19 @@ public class AIController {
 
         log.info("回答：{}", answer);
         log.info("json数据：{}", json);
+        return Result.success(answer);
+    }
+
+    /**
+     * 总结今日计划
+     */
+    @GetMapping("/summarizeTask")
+    public Result<String> summarizeTask(@RequestParam String prompt) throws IOException {
+        String content = chatClient
+                .prompt(SummarizeTaskPrompt.generatePrompt())
+                .user(prompt)
+                .call()
+                .content();
         return Result.success(content);
     }
 }

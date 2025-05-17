@@ -25,10 +25,10 @@ public class TaskPrompt {
         // 获取中文星期几
         String dayOfWeekChinese = dayOfWeek.getDisplayName(TextStyle.FULL, Locale.CHINA);
 
-        ClassPathResource resource = new ClassPathResource("/prompt-template.txt");
+        ClassPathResource resource = new ClassPathResource("/prompt/generate-task-template.txt");
         String template = new String(resource.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
         Prompt promptTemplate = new PromptTemplate(template).create(Map.of("today",today,
-                "dayOfWeek",dayOfWeek,
+                "dayOfWeek",dayOfWeekChinese,
                 "jsonTemplate", """
                 {
                   "dailyTask": [{

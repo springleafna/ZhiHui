@@ -59,4 +59,8 @@
     <select id="selectNoteNoCategory" resultMap="NoteResultMap">
         SELECT * FROM tb_note WHERE user_id = #{userId} AND note_category_id IS NULL AND deleted = 0 AND status = 1
     </select>
+
+    <select id="countNoteByUserId" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM tb_note WHERE user_id = #{userId} AND deleted = 0 AND status = 1
+    </select>
 </mapper>

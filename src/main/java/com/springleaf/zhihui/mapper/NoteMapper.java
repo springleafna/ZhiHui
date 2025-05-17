@@ -40,4 +40,6 @@ public interface NoteMapper {
     void updateNoteNotCategory(List<Long> noteIdList);
 
     int updateNoteNotCategoryByUserIdAndCategoryId(Long userId, Long categoryId);
+
+    int countNoteByUserId(Long userId);
 }
