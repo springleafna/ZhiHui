@@ -4,38 +4,48 @@
     <resultMap id="BaseResultMap" type="com.springleaf.zhihui.model.entity.QuadrantTask">
         <id column="quadrant_task_id" property="quadrantTaskId" jdbcType="INTEGER"/>
         <result column="user_id" property="userId" jdbcType="INTEGER"/>
+        <result column="task_id" property="taskId" jdbcType="INTEGER"/>
         <result column="title" property="title" jdbcType="VARCHAR"/>
         <result column="description" property="description" jdbcType="VARCHAR"/>
         <result column="quadrant_type" property="quadrantType" jdbcType="TINYINT"/>
         <result column="due_date" property="dueDate" jdbcType="DATE"/>
         <result column="completed" property="completed" jdbcType="TINYINT"/>
-        <result column="priority" property="priority" jdbcType="TINYINT"/>
-        <result column="sort_order" property="sortOrder" jdbcType="INTEGER"/>
+        <result column="task_type" property="taskType" jdbcType="TINYINT"/>
         <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
         <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
         <result column="deleted" property="deleted" jdbcType="TINYINT"/>
     </resultMap>
 
-    <sql id="Base_Column_List">
-        quadrant_task_id, user_id, title, description, quadrant_type, due_date,
-        completed, priority, sort_order, create_time, update_time, deleted
-    </sql>
-
-    <insert id="insert" parameterType="com.springleaf.zhihui.model.entity.QuadrantTask" useGeneratedKeys="true" keyProperty="quadrantTaskId">
-        INSERT INTO tb_quadrant_task (
-            user_id, title, description, quadrant_type, due_date,
-            completed, priority, sort_order, create_time, update_time, deleted
-        )
-        VALUES (
-                   #{userId}, #{title}, #{description}, #{quadrantType}, #{dueDate},
-                   #{completed}, #{priority}, #{sortOrder}, #{createTime}, #{updateTime}, #{deleted}
-               )
+    <insert id="insert" parameterType="com.springleaf.zhihui.model.entity.QuadrantTask" useGeneratedKeys="true"
+            keyProperty="quadrantTaskId">
+        INSERT INTO tb_quadrant_task (user_id, task_id, title, description, quadrant_type, due_date,
+                                      task_type, create_time, update_time, deleted, completed)
+        VALUES (#{userId}, #{taskId}, #{title}, #{description}, #{quadrantType}, #{dueDate},
+                #{taskType}, NOW(), NOW(), 0, 0)
     </insert>
 
     <select id="selectById" resultMap="BaseResultMap">
-        SELECT <include refid="Base_Column_List"/>
+        SELECT *
         FROM tb_quadrant_task
-        WHERE quadrant_task_id = #{taskId} AND deleted = 0
+        WHERE quadrant_task_id = #{taskId}
+          AND deleted = 0
+          AND completed = 0
+    </select>
+
+    <select id="selectTaskListByUserId" resultMap="BaseResultMap">
+        SELECT *
+        FROM tb_quadrant_task
+        WHERE user_id = #{userId}
+          AND deleted = 0
+          AND completed = 0
+    </select>
+
+    <select id="countAllTask" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM tb_quadrant_task
+        WHERE user_id = #{userId}
+          AND deleted = 0
+          AND completed = 0
     </select>
 
     <update id="update" parameterType="com.springleaf.zhihui.model.entity.QuadrantTask">
@@ -58,5 +68,11 @@
         UPDATE tb_quadrant_task
         SET deleted = 1
         WHERE quadrant_task_id = #{taskId}
+    </update>
+
+    <update id="updateToCompleted">
+        UPDATE tb_quadrant_task
+        SET completed = 1
+        WHERE quadrant_task_id = #{quadrantTaskId}
     </update>
 </mapper>

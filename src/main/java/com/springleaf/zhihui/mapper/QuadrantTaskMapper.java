@@ -4,13 +4,7 @@ import com.springleaf.zhihui.model.entity.QuadrantTask;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
-
-/**
- * @autor:CWJ
- * @time:2025/4/29
- **/
-
-
+import java.util.List;
 
 
 @Mapper
@@ -27,4 +21,18 @@ public interface QuadrantTaskMapper {
     // 软删除任务
     int deleteById(@Param("taskId") Integer taskId);
 
+    /**
+     * 根据用户Id查找所有四象限任务
+     */
+    List<QuadrantTask> selectTaskListByUserId(Long userId);
+
+    /**
+     * 将该四象限任务更新为已完成
+     */
+    void updateToCompleted(Integer quadrantTaskId);
+
+    /**
+     * 获取用户所有未完成象限任务数
+     */
+    int countAllTask(Long userId);
 }

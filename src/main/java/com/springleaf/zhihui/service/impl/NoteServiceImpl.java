@@ -151,13 +151,11 @@ public class NoteServiceImpl implements NoteService {
             return Result.error("用户Id不能为空！");
         }
         List<Note> noteList = noteMapper.selectNoteListByUserId(userId);
-        log.info("笔记列表：{}", noteList);
         if (CollectionUtils.isEmpty(noteList)) {
             return Result.success(Collections.emptyList());
         }
         List<NoteByCategoryVO> noteByCategoryVOList = new ArrayList<>();
         for (Note n : noteList) {
-            log.info("当前笔记：{}", n);
             NoteByCategoryVO noteByCategoryVO = new NoteByCategoryVO();
             noteByCategoryVO.setTitle(n.getTitle());
             noteByCategoryVO.setNoteId(n.getNoteId());
