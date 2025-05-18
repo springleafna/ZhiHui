@@ -18,6 +18,4 @@ public class UserRegisterDTO {
     private String email;           // 邮箱(唯一)
 
     private String phone;           // 手机号(唯一)
-
-    private String avatarUrl;       // 头像URL
 }

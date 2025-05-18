@@ -21,39 +21,51 @@
     </sql>
 
     <select id="selectByUsername" resultMap="BaseResultMap">
-        SELECT <include refid="Base_Column_List"/>
+        SELECT
+        <include refid="Base_Column_List"/>
         FROM tb_user
         WHERE username = #{username} AND deleted = 0
     </select>
 
     <select id="selectById" resultMap="BaseResultMap">
-        SELECT <include refid="Base_Column_List"/>
+        SELECT
+        <include refid="Base_Column_List"/>
         FROM tb_user
         WHERE user_id = #{userId} AND deleted = 0
     </select>
 
     <select id="selectByEmail" resultMap="BaseResultMap">
-        SELECT <include refid="Base_Column_List"/>
+        SELECT
+        <include refid="Base_Column_List"/>
         FROM tb_user
         WHERE email = #{email} AND deleted = 0
     </select>
 
     <select id="selectByPhone" resultMap="BaseResultMap">
-        SELECT <include refid="Base_Column_List"/>
+        SELECT
+        <include refid="Base_Column_List"/>
         FROM tb_user
         WHERE phone = #{phone} AND deleted = 0
     </select>
 
-    <insert id="insert" parameterType="com.springleaf.zhihui.model.entity.User" useGeneratedKeys="true" keyProperty="userId">
+    <insert id="insert" parameterType="com.springleaf.zhihui.model.entity.User" useGeneratedKeys="true"
+            keyProperty="userId">
         INSERT INTO tb_user (
-            username, password, email, phone, avatar_url,
-            account_status, last_login_time, create_time, update_time, deleted
+        username, password
+        <if test="email != null and email != ''">, email</if>
+        <if test="phone != null and phone != ''">, phone</if>
+        <if test="email != null or phone != null">,</if>
+        account_status, last_login_time, create_time, update_time, deleted
         )
         VALUES (
-                   #{username}, #{password}, #{email}, #{phone}, #{avatarUrl},
-                   #{accountStatus}, #{lastLoginTime}, #{createTime}, #{updateTime}, #{deleted}
-               )
+        #{username}, #{password}
+        <if test="email != null and email != ''">, #{email}</if>
+        <if test="phone != null and phone != ''">, #{phone}</if>
+        <if test="email != null or phone != null">,</if>
+        1, NOW(), NOW(), NOW(), 0
+        )
     </insert>
+
 
     <update id="update" parameterType="com.springleaf.zhihui.model.entity.User">
         UPDATE tb_user

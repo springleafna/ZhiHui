@@ -26,17 +26,25 @@ public class UserServiceImpl implements UserService {
     @Override
     public Result<Void> register(UserRegisterDTO userRegisterDTO) {
         // 检查用户名是否已存在
-        if (isUsernameExist(userRegisterDTO.getUsername())) {
+        // 用户名目前设置的是可以重复
+        /*if (isUsernameExist(userRegisterDTO.getUsername())) {
             return Result.error("用户名已存在");
+        }*/
+        if (userRegisterDTO.getUsername() == null || userRegisterDTO.getUsername().isEmpty()) {
+            return Result.error("用户名不能为空！");
+        }
+
+        if (userRegisterDTO.getPassword() == null || userRegisterDTO.getPassword().isEmpty()) {
+            return Result.error("密码不能为空！");
         }
 
         // 检查邮箱是否已存在
-        if (userRegisterDTO.getEmail() != null && isEmailExist(userRegisterDTO.getEmail())) {
+        if (userRegisterDTO.getEmail() != null && !userRegisterDTO.getEmail().isEmpty() && isEmailExist(userRegisterDTO.getEmail())) {
             return Result.error("邮箱已存在");
         }
 
         // 检查手机号是否已存在
-        if (userRegisterDTO.getPhone() != null && isPhoneExist(userRegisterDTO.getPhone())) {
+        if (userRegisterDTO.getPhone() != null && !userRegisterDTO.getPhone().isEmpty() && isPhoneExist(userRegisterDTO.getPhone())) {
             return Result.error("手机号已存在");
         }
 
@@ -45,12 +53,6 @@ public class UserServiceImpl implements UserService {
         // 密码加密
         String encryptedPassword = DigestUtils.md5DigestAsHex(userRegisterDTO.getPassword().getBytes());
         user.setPassword(encryptedPassword);
-
-        // 设置默认状态和删除标记
-        user.setAccountStatus(1); // 默认启用
-        user.setDeleted(false);
-        user.setCreateTime(new Date());
-        user.setUpdateTime(new Date());
 
         // 插入用户
         int result = userMapper.insert(user);
