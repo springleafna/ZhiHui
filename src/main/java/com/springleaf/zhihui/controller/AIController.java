@@ -62,17 +62,18 @@ public class AIController {
         log.info("回答：{}", answer);
         log.info("json数据：{}", json);
 
-        // 这里要处理json数据，转换为每日任务和长期任务的实体类
-        TaskJsonDTO taskJsonDTO = JSON.parseObject(json, TaskJsonDTO.class);
-        List<DailyTaskJsonDTO> dailyTask = taskJsonDTO.getDailyTask();
-        List<LongTermTaskJsonDTO> longTermTask = taskJsonDTO.getLongTermTask();
-        log.info("获取的每日任务：{}", dailyTask);
-        log.info("获取的长期任务：{}", longTermTask);
-
-        // 创建每日任务
-        dailyTaskService.saveDailyTaskByAI(dailyTask);
-        // 创建长期任务
-        longTermTaskService.saveLongTermTaskByAI(longTermTask);
+        if (json != null && !json.isEmpty()) {
+            // 这里要处理json数据，转换为每日任务和长期任务的实体类
+            TaskJsonDTO taskJsonDTO = JSON.parseObject(json, TaskJsonDTO.class);
+            List<DailyTaskJsonDTO> dailyTask = taskJsonDTO.getDailyTask();
+            List<LongTermTaskJsonDTO> longTermTask = taskJsonDTO.getLongTermTask();
+            log.info("获取的每日任务：{}", dailyTask);
+            log.info("获取的长期任务：{}", longTermTask);
+            // 创建每日任务
+            dailyTaskService.saveDailyTaskByAI(dailyTask);
+            // 创建长期任务
+            longTermTaskService.saveLongTermTaskByAI(longTermTask);
+        }
 
         //创建长期任务
         return Result.success(answer);
