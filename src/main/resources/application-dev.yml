@@ -10,11 +10,11 @@ spring:
     username: root
     password: 1234
     driver-class-name: com.mysql.cj.jdbc.Driver
-  data:
-    redis:
-      port: 6379
-      host: localhost
-      database: 3
+  #data:
+    #redis:
+      #port: 6379
+      #host: localhost
+      #database: 3
   ai:
     zhipuai:
       api-key: 623611edfa3dff992c38b461e37cf26d.5jLZ2ByQLzSZHmZx

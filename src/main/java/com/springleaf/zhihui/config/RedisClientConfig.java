@@ -1,3 +1,4 @@
+/*
 package com.springleaf.zhihui.config;
 
 import org.redisson.Redisson;
@@ -28,3 +29,4 @@ public class RedisClientConfig {
         return Redisson.create(config);
     }
 }
+*/
