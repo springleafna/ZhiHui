@@ -70,9 +70,13 @@ public class AIController {
             log.info("获取的每日任务：{}", dailyTask);
             log.info("获取的长期任务：{}", longTermTask);
             // 创建每日任务
-            dailyTaskService.saveDailyTaskByAI(dailyTask);
+            if (!dailyTask.isEmpty()) {
+                dailyTaskService.saveDailyTaskByAI(dailyTask);
+            }
             // 创建长期任务
-            longTermTaskService.saveLongTermTaskByAI(longTermTask);
+            if (!longTermTask.isEmpty()) {
+                longTermTaskService.saveLongTermTaskByAI(longTermTask);
+            }
         }
 
         //创建长期任务
