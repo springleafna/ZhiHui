@@ -75,14 +75,4 @@ public class NoteController {
         return noteService.countNote();
     }
 
-    @GetMapping("/selectNote")
-    public Result<NoteVO> selectNoteByNoteId(@RequestParam Long noteId) {
-        return noteService.selectNoteByNoteId(noteId);
-    }
-
-    @GetMapping("selectNoteListByUserId/{userId}")
-    public Result<List<Note>> selectNoteListByUserId(@PathVariable("userId") Long userId) {
-        return noteService.selectNoteListByUserId(userId);
-    }
-
 }

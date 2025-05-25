@@ -60,9 +60,4 @@ public class NoteCategoryController {
         return categoryService.deleteCategory(categoryId);
     }
 
-    @GetMapping("/{categoryId}")
-    public Result<NoteCategory> getCategoryById(@PathVariable Long categoryId) {
-        return categoryService.getCategoryById(categoryId);
-    }
-
 }

@@ -31,14 +31,4 @@ public class CategoryTaskController {
     public Result<Void> deleteCategoryTask(@RequestParam Integer categoryId) {
         return categoryTaskService.deleteCategoryTask(categoryId);
     }
-
-    @PutMapping("/updateCategoryTask")
-    public Result<Void> updateCategoryTask(@RequestBody CategoryTask categoryTask) {
-        return categoryTaskService.updateCategoryTask(categoryTask);
-    }
-
-    @GetMapping("/selectListCategoryTask/{categoryTaskId}")
-    public Result<List<CategoryTask>> selectListCategoryTask(@PathVariable("categoryTaskId") Integer categoryTaskId) {
-        return categoryTaskService.selectListCategoryTask(categoryTaskId);
-    }
 }

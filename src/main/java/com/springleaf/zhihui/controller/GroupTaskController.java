@@ -30,14 +30,4 @@ public class GroupTaskController {
         return groupTaskService.deleteGroupTask(groupId);
     }
 
-    @PutMapping("/{groupId}")
-    public Result<Void> updateGroupTask(@RequestBody GroupTask groupTask) {
-        return groupTaskService.updateGroupTask(groupTask);
-    }
-
-    @GetMapping("/{groupId}")
-    public Result<GroupTask> selectGroupTaskByGroupId(@PathVariable("groupId") Integer groupId) {
-        return groupTaskService.selectGroupTaskByGroupId(groupId);
-    }
-
 }

@@ -57,19 +57,4 @@ public class MemoController {
         return memoService.countMemoByUserId();
     }
 
-
-    @GetMapping("/{memoId}")
-    public Result<Memo> selectMemoById(@PathVariable("memoId") Integer memoId) {
-        return memoService.selectMemoById(memoId);
-    }
-
-    @GetMapping("/{userId}")
-    public Result<Memo> selectMemoByUserId(@PathVariable("userId") Integer userId) {
-        return memoService.selectMemoByUserId(userId);
-    }
-
-    @GetMapping("/{keywords}")
-    public Result<Memo> selectMemoByKeywords(@PathVariable("keywords") String keywords) {
-        return memoService.selectMemoByKeywords(keywords);
-    }
 }

@@ -51,34 +51,4 @@ public class UserController {
             ThreadLocalUtil.remove();
         }
     }
-
-    @GetMapping("/{userId}")
-    public Result<User> getUserInfo(@PathVariable Long userId) {
-        return userService.getUserInfo(userId);
-    }
-
-    @PutMapping
-    public Result<User> updateUser(@RequestBody User user) {
-        return userService.updateUser(user);
-    }
-
-    @DeleteMapping("/{userId}")
-    public Result<Void> deleteUser(@PathVariable Long userId) {
-        return userService.deleteUser(userId);
-    }
-
-    @GetMapping("/check/username")
-    public Result<Boolean> checkUsername(@RequestParam String username) {
-        return Result.success(userService.isUsernameExist(username));
-    }
-
-    @GetMapping("/check/email")
-    public Result<Boolean> checkEmail(@RequestParam String email) {
-        return Result.success(userService.isEmailExist(email));
-    }
-
-    @GetMapping("/check/phone")
-    public Result<Boolean> checkPhone(@RequestParam String phone) {
-        return Result.success(userService.isPhoneExist(phone));
-    }
 }

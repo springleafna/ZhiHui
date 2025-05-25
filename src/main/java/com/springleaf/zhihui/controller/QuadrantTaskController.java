@@ -49,19 +49,4 @@ public class QuadrantTaskController {
     public Result<Integer> countAllTask() {
         return taskService.countAllTask();
     }
-
-    @GetMapping("/{taskId}")
-    public Result<QuadrantTask> getTaskById(@PathVariable Integer taskId) {
-        return taskService.getTaskById(taskId);
-    }
-
-    @PutMapping
-    public Result<QuadrantTask> updateTask(@RequestBody QuadrantTask task) {
-        return taskService.updateTask(task);
-    }
-
-    @DeleteMapping("/{taskId}")
-    public Result<Void> deleteTask(@PathVariable Integer taskId) {
-        return taskService.deleteTask(taskId);
-    }
 }
